@@ -1,5 +1,4 @@
-# Camp lineup
+# Palmon lineup
 
-Public page for the Palmon: Survival camp jobs and traits.
-
-https://chunkyfluid.github.io/palmon-camp/
+- Camp: https://chunkyfluid.github.io/palmon-camp/
+- Squads: https://chunkyfluid.github.io/palmon-camp/squads.html
