@@ -8,314 +8,347 @@
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    background: #fff;
+    background: #d6d3d1;
     color: #1c1917;
-    font: 16px/1.4 Calibri, "Segoe UI", sans-serif;
+    font: 13px/1.25 Calibri, "Segoe UI", sans-serif;
   }
-  main { max-width: 820px; margin: 0 auto; padding: 28px 20px 48px; }
-  h1 { font-size: 32px; margin: 0 0 6px; }
-  p { margin: 0 0 22px; color: #57534e; }
-  .nav { margin: 0 0 8px; }
   a { color: #c2410c; }
+  .screen-note {
+    max-width: 10.2in;
+    margin: 16px auto 0;
+    color: #44403c;
+  }
+  .sheet {
+    width: 10.2in;
+    height: 7.7in;
+    margin: 14px auto;
+    padding: 0.28in 0.32in 0.24in;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(28, 25, 23, 0.12);
+    overflow: hidden;
+  }
+  header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  h1 { font-size: 22px; margin: 0; letter-spacing: 0.02em; }
+  .traits { margin: 6px 0 0; color: #44403c; font-size: 11.5px; }
+  .traits b { color: #c2410c; }
+  .squad { margin-top: 12px; }
   h2 {
-    font-size: 15px;
-    letter-spacing: 0.08em;
+    margin: 0 0 4px;
+    font-size: 13px;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: #c2410c;
-    margin: 28px 0 0;
   }
-  article {
-    display: grid;
-    grid-template-columns: 88px 1fr;
-    gap: 12px 16px;
+  .line { display: flex; align-items: stretch; gap: 8px; }
+  .line + .line { margin-top: 6px; }
+  .tag {
+    width: 46px;
+    flex: none;
+    display: flex;
     align-items: center;
-    padding: 14px 0;
-    border-top: 1px solid #e7e5e4;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #a8a29e;
   }
-  img { width: 88px; height: 88px; object-fit: contain; }
-  h3 { font-size: 20px; margin: 0; }
-  h3 span { color: #c2410c; }
-  .meta { color: #57534e; margin: 2px 0 6px; }
-  .gear, .skill { margin: 0; }
-  .traits { margin: 8px 0 0; }
-  ul { list-style: none; margin: 6px 0 0; padding: 0; }
-  li { margin: 2px 0; }
-  b { color: #c2410c; display: inline-block; width: 1.2em; }
-  em { font-style: normal; color: #57534e; }
+  .front .tag { color: #c2410c; }
+  .cards { flex: 1; display: flex; justify-content: center; gap: 8px; }
+  .card {
+    width: 1.72in;
+    text-align: center;
+  }
+  .back .card { width: 2.15in; }
+  img { width: 58px; height: 58px; object-fit: contain; display: block; margin: 0 auto; }
+  .name { font-size: 14px; font-weight: 700; margin-top: 1px; }
+  .name span { color: #c2410c; margin-right: 3px; }
+  .evo, .gear, .skill { color: #57534e; font-size: 11px; }
+  .row { color: #1c1917; font-size: 11px; }
+  @page { size: letter landscape; margin: 0.4in; }
+  @media print {
+    body { background: #fff; }
+    .screen-note { display: none; }
+    .sheet {
+      width: auto;
+      height: auto;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+      overflow: visible;
+      page-break-after: always;
+    }
+    .sheet:last-child { page-break-after: auto; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>Squads</h1>
-  <p class="nav"><a href="index.html">Camp</a></p>
-  <p>Four squads of seven. Three in front, four in back. Level them in the numbered order, one at a time, and raise the Rage skill first.</p>
+  <p class="screen-note"><a href="index.html">Camp</a> · Prints as 2 landscape pages.</p>
 
-  <p class="traits"><b>S</b> Front traits: Vigorous <em>+10% HP</em> · Diamond Skull <em>+15% crit damage reduction</em> · Unshakeable <em>+10% defense</em> · Iron Will <em>+8% tenacity</em></p>
-  <p><b>S</b> Back traits: Warlike <em>+10% attack</em> · Deadeye <em>+8% accuracy</em> · Blessed <em>+8% crit rate</em> · Heartless <em>+15% crit damage</em></p>
+  <section class="sheet">
+    <header>
+      <h1>Squads</h1>
+    </header>
+    <p class="traits"><b>S</b> Front: Vigorous +10% HP · Diamond Skull +15% crit damage reduction · Unshakeable +10% defense · Iron Will +8% tenacity</p>
+    <p class="traits"><b>S</b> Back: Warlike +10% attack · Deadeye +8% accuracy · Blessed +8% crit rate · Heartless +15% crit damage</p>
 
-  <h2>Water</h2>
+    <div class="squad">
+      <h2>Water</h2>
+      <div class="line front">
+        <div class="tag">Front</div>
+        <div class="cards">
+          <article class="card">
+            <img src="portraits/dolphriend.png" alt="">
+            <div class="name"><span>2</span>Dolphriend</div>
+            <div class="evo">Adolphonis</div>
+            <div class="gear">Energy Barrier, then Mask</div>
+            <div class="skill">Rush Wave — stun one</div>
+          </article>
+          <article class="card">
+            <img src="portraits/gnashley.png" alt="">
+            <div class="name"><span>4</span>Gnashley</div>
+            <div class="evo">Gnashfin</div>
+            <div class="gear">Energy Barrier, then Mask</div>
+            <div class="skill">Tail Flurry — three hits</div>
+          </article>
+          <article class="card">
+            <img src="portraits/mammolith.png" alt="">
+            <div class="name"><span>5</span>Mammolith</div>
+            <div class="evo">Prismalith</div>
+            <div class="gear">Energy Barrier, then Mask</div>
+            <div class="skill">Avalanche Charge — stun line</div>
+          </article>
+        </div>
+      </div>
+      <div class="line back">
+        <div class="tag">Back</div>
+        <div class="cards">
+          <article class="card">
+            <img src="portraits/ninjump.png" alt="">
+            <div class="name"><span>1</span>Ninjump</div>
+            <div class="evo">Bufonobi</div>
+            <div class="gear">Staff, then Wishing Amulet</div>
+            <div class="skill">Strike Like a Waterfall</div>
+          </article>
+          <article class="card">
+            <img src="portraits/regalion.png" alt="">
+            <div class="name"><span>3</span>Regalion</div>
+            <div class="evo">Lionarch</div>
+            <div class="gear">Energy Barrier, then Mask</div>
+            <div class="skill">Surging Tides — aura ends if it dies</div>
+          </article>
+          <article class="card">
+            <img src="portraits/glacewing.png" alt="">
+            <div class="name"><span>6</span>Glacewing</div>
+            <div class="evo">Cryovern</div>
+            <div class="gear">Staff, then Wishing Amulet</div>
+            <div class="skill">Frostwing Blast — rush Evo III</div>
+          </article>
+          <article class="card">
+            <img src="portraits/sylphira.png" alt="">
+            <div class="name"><span>7</span>Sylphira</div>
+            <div class="evo">Abysphira</div>
+            <div class="gear">Staff, then Wishing Amulet</div>
+            <div class="skill">Sylphira's Ebb — enemy front</div>
+          </article>
+        </div>
+      </div>
+    </div>
 
-  <article>
-    <img src="portraits/ninjump.png" alt="">
-    <div>
-      <h3><span>1</span> Ninjump</h3>
-      <div class="meta">Back · becomes Bufonobi</div>
-      <p class="gear">Staff of Wonders, then Wishing Amulet</p>
-      <p class="skill">Strike Like a Waterfall — shuriken fan</p>
+    <div class="squad">
+      <h2>Electric</h2>
+      <div class="line front">
+        <div class="tag">Front</div>
+        <div class="cards">
+          <article class="card">
+            <img src="portraits/zapantis.png" alt="">
+            <div class="name"><span>9</span>Zapantis</div>
+            <div class="evo">Shockmantis</div>
+            <div class="gear">Energy Barrier, then Mask</div>
+            <div class="skill">Lightning Leap — paralyze back</div>
+          </article>
+          <article class="card">
+            <img src="portraits/fulgairy.png" alt="">
+            <div class="name"><span>10</span>Fulgairy</div>
+            <div class="evo">Keraunosaur</div>
+            <div class="gear">Energy Barrier, then Mask</div>
+            <div class="skill">Countervolt — up to 5 hits</div>
+          </article>
+          <article class="card">
+            <img src="portraits/barkplug.png" alt="">
+            <div class="name"><span>11</span>Barkplug</div>
+            <div class="evo">Wattweiler</div>
+            <div class="gear">Staff, then Wishing Amulet</div>
+            <div class="skill">Overcharge — one-target nuke</div>
+          </article>
+        </div>
+      </div>
+      <div class="line back">
+        <div class="tag">Back</div>
+        <div class="cards">
+          <article class="card">
+            <img src="portraits/mantleray.png" alt="">
+            <div class="name"><span>8</span>Mantleray</div>
+            <div class="evo">Sorceray</div>
+            <div class="gear">Staff, then Wishing Amulet</div>
+            <div class="skill">Electric Burst — three bombs</div>
+          </article>
+          <article class="card">
+            <img src="portraits/thundertooth.png" alt="">
+            <div class="name"><span>12</span>Thundertooth</div>
+            <div class="evo">Thundermane</div>
+            <div class="gear">Staff, then Wishing Amulet</div>
+            <div class="skill">Phantom Blitz — Evo III is enough</div>
+          </article>
+          <article class="card">
+            <img src="portraits/gryndarr.png" alt="">
+            <div class="name"><span>13</span>Gryndarr</div>
+            <div class="evo">Gryphonarch</div>
+            <div class="gear">Staff, then Wishing Amulet</div>
+            <div class="skill">Thunderous Wings — chain of 5</div>
+          </article>
+          <article class="card">
+            <img src="portraits/battereina.png" alt="">
+            <div class="name"><span>14</span>Battereina</div>
+            <div class="evo">Ampereina</div>
+            <div class="gear">Staff, then Wishing Amulet</div>
+            <div class="skill">Dynamic Discharge — back row</div>
+          </article>
+        </div>
+      </div>
     </div>
-  </article>
-  <article>
-    <img src="portraits/dolphriend.png" alt="">
-    <div>
-      <h3><span>2</span> Dolphriend</h3>
-      <div class="meta">Front · becomes Adolphonis</div>
-      <p class="gear">Energy Barrier, then Mask of Justice</p>
-      <p class="skill">Rush Wave — stun one enemy</p>
-    </div>
-  </article>
-  <article>
-    <img src="portraits/regalion.png" alt="">
-    <div>
-      <h3><span>3</span> Regalion</h3>
-      <div class="meta">Back · becomes Lionarch</div>
-      <p class="gear">Energy Barrier, then Mask of Justice</p>
-      <p class="skill">Surging Tides — its Water damage aura ends if it dies</p>
-    </div>
-  </article>
-  <article>
-    <img src="portraits/gnashley.png" alt="">
-    <div>
-      <h3><span>4</span> Gnashley</h3>
-      <div class="meta">Front · becomes Gnashfin</div>
-      <p class="gear">Energy Barrier, then Mask of Justice</p>
-      <p class="skill">Tail Flurry — three hits. Water allies take less damage</p>
-    </div>
-  </article>
-  <article>
-    <img src="portraits/mammolith.png" alt="">
-    <div>
-      <h3><span>5</span> Mammolith</h3>
-      <div class="meta">Front · becomes Prismalith</div>
-      <p class="gear">Energy Barrier, then Mask of Justice</p>
-      <p class="skill">Avalanche Charge — stun everything in its path</p>
-    </div>
-  </article>
-  <article>
-    <img src="portraits/glacewing.png" alt="">
-    <div>
-      <h3><span>6</span> Glacewing</h3>
-      <div class="meta">Back · becomes Cryovern</div>
-      <p class="gear">Staff of Wonders, then Wishing Amulet</p>
-      <p class="skill">Frostwing Blast — freeze nearby. Rush Evolution III</p>
-    </div>
-  </article>
-  <article>
-    <img src="portraits/sylphira.png" alt="">
-    <div>
-      <h3><span>7</span> Sylphira</h3>
-      <div class="meta">Back · becomes Abysphira</div>
-      <p class="gear">Staff of Wonders, then Wishing Amulet</p>
-      <p class="skill">Sylphira's Ebb — hits the enemy front row</p>
-    </div>
-  </article>
+  </section>
 
-  <h2>Electric</h2>
+  <section class="sheet">
+    <header>
+      <h1>Squads</h1>
+    </header>
+    <p class="traits"><b>S</b> Front: Vigorous +10% HP · Diamond Skull +15% crit damage reduction · Unshakeable +10% defense · Iron Will +8% tenacity</p>
+    <p class="traits"><b>S</b> Back: Warlike +10% attack · Deadeye +8% accuracy · Blessed +8% crit rate · Heartless +15% crit damage</p>
 
-  <article>
-    <img src="portraits/mantleray.png" alt="">
-    <div>
-      <h3><span>8</span> Mantleray</h3>
-      <div class="meta">Back · becomes Sorceray</div>
-      <p class="gear">Staff of Wonders, then Wishing Amulet</p>
-      <p class="skill">Electric Burst — three bombs</p>
+    <div class="squad">
+      <h2>Earth</h2>
+      <div class="line front">
+        <div class="tag">Front</div>
+        <div class="cards">
+          <article class="card">
+            <img src="portraits/ghillant.png" alt="">
+            <div class="name"><span>15</span>Ghillant</div>
+            <div class="evo">Chefeuillier</div>
+            <div class="gear">Energy Barrier, then Mask</div>
+            <div class="skill">Shadow Surge — soaks ally damage</div>
+          </article>
+          <article class="card">
+            <img src="portraits/statchew.png" alt="">
+            <div class="name"><span>18</span>Statchew</div>
+            <div class="evo">Anubeast</div>
+            <div class="gear">Energy Barrier, then Mask</div>
+            <div class="skill">Protective Roar — weaken front</div>
+          </article>
+          <article class="card">
+            <img src="portraits/baboom.png" alt="">
+            <div class="name"><span>21</span>Baboom</div>
+            <div class="evo">Rumbkey</div>
+            <div class="gear">Energy Barrier, then Mask</div>
+            <div class="skill">Power Strike — stun one</div>
+          </article>
+        </div>
+      </div>
+      <div class="line back">
+        <div class="tag">Back</div>
+        <div class="cards">
+          <article class="card">
+            <img src="portraits/salamantis.png" alt="">
+            <div class="name"><span>16</span>Salamantis</div>
+            <div class="evo">Silvaurus</div>
+            <div class="gear">Staff, then Wishing Amulet</div>
+            <div class="skill">Blade Vortex — five targets</div>
+          </article>
+          <article class="card">
+            <img src="portraits/scorphelia.png" alt="">
+            <div class="name"><span>17</span>Scorphelia</div>
+            <div class="evo">Scorphelas</div>
+            <div class="gear">Staff, then Wishing Amulet</div>
+            <div class="skill">Desert Judgment — top two Attack</div>
+          </article>
+          <article class="card">
+            <img src="portraits/rootwarden.png" alt="">
+            <div class="name"><span>19</span>Rootwarden</div>
+            <div class="evo">Thornkeeper</div>
+            <div class="gear">Staff, then Wishing Amulet</div>
+            <div class="skill">Rootbind — entangle three</div>
+          </article>
+          <article class="card">
+            <img src="portraits/surveilynx.png" alt="">
+            <div class="name"><span>20</span>Surveilynx</div>
+            <div class="evo">Camouflynx</div>
+            <div class="gear">Staff, then Wishing Amulet</div>
+            <div class="skill">Shadow Step — fan of hits</div>
+          </article>
+        </div>
+      </div>
     </div>
-  </article>
-  <article>
-    <img src="portraits/zapantis.png" alt="">
-    <div>
-      <h3><span>9</span> Zapantis</h3>
-      <div class="meta">Front · becomes Shockmantis</div>
-      <p class="gear">Energy Barrier, then Mask of Justice</p>
-      <p class="skill">Lightning Leap — paralyzes the enemy back row</p>
-    </div>
-  </article>
-  <article>
-    <img src="portraits/fulgairy.png" alt="">
-    <div>
-      <h3><span>10</span> Fulgairy</h3>
-      <div class="meta">Front · becomes Keraunosaur</div>
-      <p class="gear">Energy Barrier, then Mask of Justice</p>
-      <p class="skill">Countervolt — counter shield, up to 5 hits</p>
-    </div>
-  </article>
-  <article>
-    <img src="portraits/barkplug.png" alt="">
-    <div>
-      <h3><span>11</span> Barkplug</h3>
-      <div class="meta">Front · becomes Wattweiler</div>
-      <p class="gear">Staff of Wonders, then Wishing Amulet</p>
-      <p class="skill">Overcharge — one-target nuke</p>
-    </div>
-  </article>
-  <article>
-    <img src="portraits/thundertooth.png" alt="">
-    <div>
-      <h3><span>12</span> Thundertooth</h3>
-      <div class="meta">Back · becomes Thundermane</div>
-      <p class="gear">Staff of Wonders, then Wishing Amulet</p>
-      <p class="skill">Phantom Blitz — 12 hits while invincible. Evolution III is enough</p>
-    </div>
-  </article>
-  <article>
-    <img src="portraits/gryndarr.png" alt="">
-    <div>
-      <h3><span>13</span> Gryndarr</h3>
-      <div class="meta">Back · becomes Gryphonarch</div>
-      <p class="gear">Staff of Wonders, then Wishing Amulet</p>
-      <p class="skill">Thunderous Wings — chain lightning, up to 5 targets</p>
-    </div>
-  </article>
-  <article>
-    <img src="portraits/battereina.png" alt="">
-    <div>
-      <h3><span>14</span> Battereina</h3>
-      <div class="meta">Back · becomes Ampereina</div>
-      <p class="gear">Staff of Wonders, then Wishing Amulet</p>
-      <p class="skill">Dynamic Discharge — two hits on the enemy back row</p>
-    </div>
-  </article>
 
-  <h2>Earth</h2>
-
-  <article>
-    <img src="portraits/ghillant.png" alt="">
-    <div>
-      <h3><span>15</span> Ghillant</h3>
-      <div class="meta">Front · becomes Chefeuillier</div>
-      <p class="gear">Energy Barrier, then Mask of Justice</p>
-      <p class="skill">Shadow Surge — soaks damage meant for allies</p>
+    <div class="squad">
+      <h2>Fire</h2>
+      <div class="line front">
+        <div class="tag">Front</div>
+        <div class="cards">
+          <article class="card">
+            <img src="portraits/magmolin.png" alt="">
+            <div class="name"><span>22</span>Magmolin</div>
+            <div class="evo">Obsidrake</div>
+            <div class="gear">Staff, then Wishing Amulet</div>
+            <div class="skill">Lava Shock — burn three</div>
+          </article>
+          <article class="card">
+            <img src="portraits/rapheni.png" alt="">
+            <div class="name"><span>27</span>Rapheni</div>
+            <div class="evo">Pyronyx</div>
+            <div class="gear">Energy Barrier, then Mask</div>
+            <div class="skill">Radiant Charge — stun line</div>
+          </article>
+          <article class="card">
+            <img src="portraits/embergeist.png" alt="">
+            <div class="name"><span>28</span>Embergeist</div>
+            <div class="evo">Pyregeist</div>
+            <div class="gear">Energy Barrier, then Mask</div>
+            <div class="skill">Inferno Ward — flame shield</div>
+          </article>
+        </div>
+      </div>
+      <div class="line back">
+        <div class="tag">Back</div>
+        <div class="cards">
+          <article class="card">
+            <img src="portraits/hoofrit.png" alt="">
+            <div class="name"><span>23</span>Hoofrit</div>
+            <div class="evo">Flaries</div>
+            <div class="gear">Staff, then Wishing Amulet</div>
+            <div class="skill">Blazing Volley — stun burning back</div>
+          </article>
+          <article class="card">
+            <img src="portraits/revontulet.png" alt="">
+            <div class="name"><span>24</span>Revontulet</div>
+            <div class="evo">Vulpyrean</div>
+            <div class="gear">Staff, then Wishing Amulet</div>
+            <div class="skill">Burning Tails — fireballs</div>
+          </article>
+          <article class="card">
+            <img src="portraits/escarffier.png" alt="">
+            <div class="name"><span>25</span>Escarffier</div>
+            <div class="evo">Essaucier</div>
+            <div class="gear">Energy Barrier, then Mask</div>
+            <div class="skill">Bon Appétit — feeds Rage</div>
+          </article>
+          <article class="card">
+            <img src="portraits/hexkit.png" alt="">
+            <div class="name"><span>26</span>Hexkit</div>
+            <div class="evo">Cinderpurr</div>
+            <div class="gear">Staff, then Wishing Amulet</div>
+            <div class="skill">Infernal Grip — grab four</div>
+          </article>
+        </div>
+      </div>
     </div>
-  </article>
-  <article>
-    <img src="portraits/salamantis.png" alt="">
-    <div>
-      <h3><span>16</span> Salamantis</h3>
-      <div class="meta">Back · becomes Silvaurus</div>
-      <p class="gear">Staff of Wonders, then Wishing Amulet</p>
-      <p class="skill">Blade Vortex — hits five targets</p>
-    </div>
-  </article>
-  <article>
-    <img src="portraits/scorphelia.png" alt="">
-    <div>
-      <h3><span>17</span> Scorphelia</h3>
-      <div class="meta">Back · becomes Scorphelas</div>
-      <p class="gear">Staff of Wonders, then Wishing Amulet</p>
-      <p class="skill">Desert Judgment — strikes the two highest Attack</p>
-    </div>
-  </article>
-  <article>
-    <img src="portraits/statchew.png" alt="">
-    <div>
-      <h3><span>18</span> Statchew</h3>
-      <div class="meta">Front · becomes Anubeast</div>
-      <p class="gear">Energy Barrier, then Mask of Justice</p>
-      <p class="skill">Protective Roar — weakens the enemy front</p>
-    </div>
-  </article>
-  <article>
-    <img src="portraits/rootwarden.png" alt="">
-    <div>
-      <h3><span>19</span> Rootwarden</h3>
-      <div class="meta">Back · becomes Thornkeeper</div>
-      <p class="gear">Staff of Wonders, then Wishing Amulet</p>
-      <p class="skill">Rootbind — entangles three enemies</p>
-    </div>
-  </article>
-  <article>
-    <img src="portraits/surveilynx.png" alt="">
-    <div>
-      <h3><span>20</span> Surveilynx</h3>
-      <div class="meta">Back · becomes Camouflynx</div>
-      <p class="gear">Staff of Wonders, then Wishing Amulet</p>
-      <p class="skill">Shadow Step — fan of hits</p>
-    </div>
-  </article>
-  <article>
-    <img src="portraits/baboom.png" alt="">
-    <div>
-      <h3><span>21</span> Baboom</h3>
-      <div class="meta">Front · becomes Rumbkey</div>
-      <p class="gear">Energy Barrier, then Mask of Justice</p>
-      <p class="skill">Power Strike — stun one enemy</p>
-    </div>
-  </article>
-
-  <h2>Fire</h2>
-
-  <article>
-    <img src="portraits/magmolin.png" alt="">
-    <div>
-      <h3><span>22</span> Magmolin</h3>
-      <div class="meta">Front · becomes Obsidrake</div>
-      <p class="gear">Staff of Wonders, then Wishing Amulet</p>
-      <p class="skill">Lava Shock — burns three enemies</p>
-    </div>
-  </article>
-  <article>
-    <img src="portraits/hoofrit.png" alt="">
-    <div>
-      <h3><span>23</span> Hoofrit</h3>
-      <div class="meta">Back · becomes Flaries</div>
-      <p class="gear">Staff of Wonders, then Wishing Amulet</p>
-      <p class="skill">Blazing Volley — stuns burning enemies in the back row</p>
-    </div>
-  </article>
-  <article>
-    <img src="portraits/revontulet.png" alt="">
-    <div>
-      <h3><span>24</span> Revontulet</h3>
-      <div class="meta">Back · becomes Vulpyrean</div>
-      <p class="gear">Staff of Wonders, then Wishing Amulet</p>
-      <p class="skill">Burning Tails — fireballs that burn</p>
-    </div>
-  </article>
-  <article>
-    <img src="portraits/escarffier.png" alt="">
-    <div>
-      <h3><span>25</span> Escarffier</h3>
-      <div class="meta">Back · becomes Essaucier</div>
-      <p class="gear">Energy Barrier, then Mask of Justice</p>
-      <p class="skill">Bon Appétit — feeds Rage to the strongest Fire ally</p>
-    </div>
-  </article>
-  <article>
-    <img src="portraits/hexkit.png" alt="">
-    <div>
-      <h3><span>26</span> Hexkit</h3>
-      <div class="meta">Back · becomes Cinderpurr</div>
-      <p class="gear">Staff of Wonders, then Wishing Amulet</p>
-      <p class="skill">Infernal Grip — grabs four enemies</p>
-    </div>
-  </article>
-  <article>
-    <img src="portraits/rapheni.png" alt="">
-    <div>
-      <h3><span>27</span> Rapheni</h3>
-      <div class="meta">Front · becomes Pyronyx</div>
-      <p class="gear">Energy Barrier, then Mask of Justice</p>
-      <p class="skill">Radiant Charge — stun line, shield, shares damage</p>
-    </div>
-  </article>
-  <article>
-    <img src="portraits/embergeist.png" alt="">
-    <div>
-      <h3><span>28</span> Embergeist</h3>
-      <div class="meta">Front · becomes Pyregeist</div>
-      <p class="gear">Energy Barrier, then Mask of Justice</p>
-      <p class="skill">Inferno Ward — flame shield</p>
-    </div>
-  </article>
-</main>
+  </section>
 </body>
 </html>
