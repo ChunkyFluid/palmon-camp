@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traits — 9 Dec</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f4f1ea; color: #1c1917; font: 16px/1.4 Calibri, "Segoe UI", sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 30px; margin: 0 0 4px; }
+  .lead { margin: 0 0 18px; color: #57534e; }
+  h2 { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #c2410c; margin: 28px 0 10px; }
+  a { color: #c2410c; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden; }
+  th, td { text-align: left; padding: 8px 12px; vertical-align: top; border-bottom: 1px solid #e7e5e4; }
+  th { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #78716c; background: #fafaf9; }
+  tr.need td { background: #fff1f2; }
+  .tag { font-weight: 700; }
+  .ok { color: #166534; font-weight: 700; }
+  .miss { color: #9f1239; font-weight: 700; }
+  .s { color: #c2410c; font-weight: 700; }
+  .a { color: #7c3aed; font-weight: 700; }
+  .b { color: #2563eb; font-weight: 700; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .card { background: #fff; border-radius: 14px; padding: 12px 14px; }
+  .card h3 { margin: 0; font-size: 18px; }
+  .meta { color: #57534e; font-size: 13px; margin: 2px 0 8px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { margin: 2px 0; }
+  .g { display: inline-block; width: 1.1em; font-weight: 700; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Traits — 9 Dec</h1>
+  <p class="lead"><a href="index.html">Camp</a> · <a href="squads-print.html">Squads</a></p>
+  <p class="lead">Goal traits for camp work and for the squad. A trait counts as owned when that name and that grade showed on a pal in the 9 Dec breeding list. Sweet Dreams only counts at S. The four fight traits still missing are Diamond Skull S, Iron Will S, Deadeye S, and Heartless S.</p>
+
+  <h2>S traits — work and fighting</h2>
+  <table>
+    <thead><tr><th>Trait</th><th>For</th><th></th><th>On</th></tr></thead>
+    <tbody>
+      <tr><td class="s">Sweet Dreams</td><td>Sleep XP on every worker set</td><td class="ok">Have</td><td>Graffitty, the one whose only trait is this. Also on the Emboa, a Herculeaf, the Vulcanid, four Voltbolts, and three Maximitos.</td></tr>
+      <tr><td class="s">Forge Fanatic</td><td>Furnace, +30%</td><td class="ok">Have</td><td>Emboa, with the full furnace four</td></tr>
+      <tr><td class="s">Wood Whiz</td><td>Table saw, +30%</td><td class="ok">Have</td><td>Herculeaf, the one with the saw four. Also on the three-wood Herculeaf.</td></tr>
+      <tr><td class="s">Electric Frenzy</td><td>Charging, +15%</td><td class="ok">Have</td><td>Rotorlotor</td></tr>
+      <tr><td class="s">Prodigy</td><td>Research, −15 min</td><td class="ok">Have</td><td>Four Voltbolts: one at L112 and three at L1</td></tr>
+      <tr><td class="s">Turbo Builder</td><td>Building, −15 min</td><td class="ok">Have</td><td>Maximito L56, L2, and L1. The L100 has it too, with Iron Skull A.</td></tr>
+      <tr><td class="s">Coach</td><td>Training, −8%</td><td class="ok">Have</td><td>Kilohopp, the one whose only trait is Coach S. Also on a Bruiseberry with other traits.</td></tr>
+      <tr><td class="s">Healing Touch</td><td>Healing, −8%</td><td class="ok">Have</td><td>Flouffant, the one whose only trait is Healing Touch S</td></tr>
+      <tr><td class="s">Dreamium Hunter</td><td>Dreamium, +8%</td><td class="ok">Have</td><td>Spinchilla with Hunter S, A, and B</td></tr>
+      <tr><td class="s">Alchemist</td><td>Alchemy, +8%</td><td class="ok">Have</td><td>Wyvierno L111, with Alchemist A, Alchemist B, and Bellow Fellow A</td></tr>
+      <tr><td class="s">Supersonic</td><td>Walker speed, +10%</td><td class="ok">Have</td><td>Flouffant, with Caffeinated S and Fleet-Footed A</td></tr>
+      <tr><td class="s">Caffeinated</td><td>Energy drains 50% slower</td><td class="ok">Have</td><td>That same Flouffant. Also on a Graffitty that has Sweet Dreams S with it.</td></tr>
+      <tr><td class="s">Vigorous</td><td>Front row, HP +10%</td><td class="ok">Have</td><td>Spinchilla, with Elusive S</td></tr>
+      <tr><td class="s">Unshakeable</td><td>Front row, defense +10%</td><td class="ok">Have</td><td>Spinchilla, with Elusive S and Unyielding S</td></tr>
+      <tr><td class="s">Warlike</td><td>Back row, attack +10%</td><td class="ok">Have</td><td>Bufonobi L246. Also on the Water pal at L259 and the Electric pal at L229.</td></tr>
+      <tr><td class="s">Blessed</td><td>Back row, crit rate +8%</td><td class="ok">Have</td><td>Bufonobi L246. Also on the Electric pal at L229.</td></tr>
+      <tr class="need"><td class="s">Diamond Skull</td><td>Front row, crit damage taken −15%</td><td class="miss">Need</td><td></td></tr>
+      <tr class="need"><td class="s">Iron Will</td><td>Front row, tenacity +8%</td><td class="miss">Need</td><td>Clear-Headed S is the stand-in, and that one is on a Flouffant.</td></tr>
+      <tr class="need"><td class="s">Deadeye</td><td>Back row, accuracy +8%</td><td class="miss">Need</td><td></td></tr>
+      <tr class="need"><td class="s">Heartless</td><td>Back row, crit damage +15%</td><td class="miss">Need</td><td></td></tr>
+    </tbody>
+  </table>
+
+  <h2>A traits — work</h2>
+  <table>
+    <thead><tr><th>Trait</th><th>For</th><th></th><th>On</th></tr></thead>
+    <tbody>
+      <tr><td class="a">Bellow Fellow</td><td>Furnace, +10%</td><td class="ok">Have</td><td>Emboa, with the furnace four</td></tr>
+      <tr><td class="a">Saw Savant</td><td>Table saw, +10%</td><td class="ok">Have</td><td>Herculeaf, the saw four and the three-wood copy</td></tr>
+      <tr><td class="a">Lightning Affinity</td><td>Charging, +10%</td><td class="ok">Have</td><td>Kilohopp</td></tr>
+      <tr><td class="a">Prodigy</td><td>Research, −5 min</td><td class="ok">Have</td><td>The four Voltbolts. An Auktyke has Prodigy A and B only.</td></tr>
+      <tr><td class="a">Turbo Builder</td><td>Building, −5 min</td><td class="ok">Have</td><td>The three finished Maximitos, and the L100</td></tr>
+      <tr><td class="a">Coach</td><td>Training, −4%</td><td class="ok">Have</td><td>Bruiseberry L101, with Stone Skull B</td></tr>
+      <tr><td class="a">Healing Touch</td><td>Healing, −4%</td><td class="ok">Have</td><td>Flouffant that also has Mean B. Lendanear has Healing Touch A with Sweet Dreams B.</td></tr>
+      <tr><td class="a">Dreamium Hunter</td><td>Dreamium, +5%</td><td class="ok">Have</td><td>Spinchilla with Hunter S, A, and B. Also on Axollium.</td></tr>
+      <tr><td class="a">Alchemist</td><td>Alchemy, +5%</td><td class="ok">Have</td><td>Wyvierno L111</td></tr>
+      <tr><td class="a">Fleet-Footed</td><td>Walker speed, +5%</td><td class="ok">Have</td><td>Flouffant, with Supersonic S and Caffeinated S</td></tr>
+      <tr><td class="a">Caffeinated</td><td>Energy drains 25% slower</td><td class="ok">Have</td><td>Flouffant, with Caffeinated S and Fleet-Footed A</td></tr>
+    </tbody>
+  </table>
+
+  <h2>B traits — work</h2>
+  <table>
+    <thead><tr><th>Trait</th><th>For</th><th></th><th>On</th></tr></thead>
+    <tbody>
+      <tr><td class="b">Anvil Adept</td><td>Furnace, +5%</td><td class="ok">Have</td><td>Emboa, with the furnace four</td></tr>
+      <tr><td class="b">Workshopper</td><td>Table saw, +5%</td><td class="ok">Have</td><td>Herculeaf, the saw four and the three-wood copy</td></tr>
+      <tr><td class="b">Battery Pack</td><td>Charging, +5%</td><td class="ok">Have</td><td>Rotorlotor. Thunderclawd L124 has it with Stone Skull B.</td></tr>
+      <tr><td class="b">E-Conductor</td><td>Charging, +3%</td><td class="ok">Have</td><td>Kilohopp L126, whose only trait is this. Also on a Rotorlotor.</td></tr>
+      <tr><td class="b">Prodigy</td><td>Research, −2 min</td><td class="ok">Have</td><td>The four Voltbolts</td></tr>
+      <tr><td class="b">Turbo Builder</td><td>Building, −2 min</td><td class="ok">Have</td><td>The three finished Maximitos, and the L100</td></tr>
+      <tr><td class="b">Coach</td><td>Training, −2%</td><td class="ok">Have</td><td>Kilohopp, with Lightning Affinity A and Energetic A</td></tr>
+      <tr><td class="b">Healing Touch</td><td>Healing, −2%</td><td class="ok">Have</td><td>Flouffant that also has Mean B. Lendanear has it with Sweet Dreams B.</td></tr>
+      <tr><td class="b">Dreamium Hunter</td><td>Dreamium, +2%</td><td class="ok">Have</td><td>Spinchilla with Hunter S, A, and B</td></tr>
+      <tr><td class="b">Alchemist</td><td>Alchemy, +2%</td><td class="ok">Have</td><td>Wyvierno L111</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Copies that hold a goal trait</h2>
+  <div class="grid">
+    <article class="card">
+      <h3>Emboa</h3>
+      <p class="meta">L1 · furnace four</p>
+      <ul>
+        <li><span class="g s">S</span> Forge Fanatic</li>
+        <li><span class="g a">A</span> Bellow Fellow</li>
+        <li><span class="g b">B</span> Anvil Adept</li>
+        <li><span class="g s">S</span> Sweet Dreams</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Vulcanid</h3>
+      <p class="meta">L1 · left parent for the next purple</p>
+      <ul><li><span class="g s">S</span> Sweet Dreams</li></ul>
+    </article>
+    <article class="card">
+      <h3>Vulcanid</h3>
+      <p class="meta">L1 · leave out of the nursery</p>
+      <ul><li><span class="g s">S</span> Unyielding</li></ul>
+    </article>
+    <article class="card">
+      <h3>Herculeaf</h3>
+      <p class="meta">L1 · left side of the blue wreath</p>
+      <ul>
+        <li><span class="g s">S</span> Wood Whiz</li>
+        <li><span class="g a">A</span> Saw Savant</li>
+        <li><span class="g b">B</span> Workshopper</li>
+        <li><span class="g s">S</span> Sweet Dreams</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Herculeaf</h3>
+      <p class="meta">L1 · right side of the blue wreath</p>
+      <ul>
+        <li><span class="g s">S</span> Wood Whiz</li>
+        <li><span class="g a">A</span> Saw Savant</li>
+        <li><span class="g b">B</span> Workshopper</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Herculeaf</h3>
+      <p class="meta">L1</p>
+      <ul>
+        <li><span class="g s">S</span> Wood Whiz</li>
+        <li><span class="g s">S</span> Sweet Dreams</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Herculeaf</h3>
+      <p class="meta">L1 · leave out. Favored can be the whole baby.</p>
+      <ul>
+        <li><span class="g s">S</span> Wood Whiz</li>
+        <li><span class="g a">A</span> Favored</li>
+        <li><span class="g b">B</span> Workshopper</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Herculeaf</h3>
+      <p class="meta">L1</p>
+      <ul><li><span class="g s">S</span> Supersonic</li></ul>
+    </article>
+    <article class="card">
+      <h3>Voltbolt</h3>
+      <p class="meta">L112 · and three more at L1 with this same set</p>
+      <ul>
+        <li><span class="g s">S</span> Prodigy</li>
+        <li><span class="g a">A</span> Prodigy</li>
+        <li><span class="g b">B</span> Prodigy</li>
+        <li><span class="g s">S</span> Sweet Dreams</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Auktyke</h3>
+      <p class="meta">L1</p>
+      <ul>
+        <li><span class="g a">A</span> Prodigy</li>
+        <li><span class="g b">B</span> Prodigy</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Maximito</h3>
+      <p class="meta">L56, and the same four on an L2 and an L1</p>
+      <ul>
+        <li><span class="g s">S</span> Turbo Builder</li>
+        <li><span class="g a">A</span> Turbo Builder</li>
+        <li><span class="g b">B</span> Turbo Builder</li>
+        <li><span class="g s">S</span> Sweet Dreams</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Maximito</h3>
+      <p class="meta">L100 · fine on a build slot for now</p>
+      <ul>
+        <li><span class="g s">S</span> Turbo Builder</li>
+        <li><span class="g a">A</span> Turbo Builder</li>
+        <li><span class="g b">B</span> Turbo Builder</li>
+        <li><span class="g a">A</span> Iron Skull</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Rotorlotor</h3>
+      <p class="meta">L1</p>
+      <ul>
+        <li><span class="g s">S</span> Electric Frenzy</li>
+        <li><span class="g b">B</span> Battery Pack</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Rotorlotor</h3>
+      <p class="meta">L1</p>
+      <ul>
+        <li><span class="g s">S</span> Electric Frenzy</li>
+        <li><span class="g b">B</span> Battery Pack</li>
+        <li><span class="g b">B</span> E-Conductor</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Thunderclawd</h3>
+      <p class="meta">L124 · leave out of charging breeds</p>
+      <ul>
+        <li><span class="g b">B</span> Battery Pack</li>
+        <li><span class="g b">B</span> Stone Skull</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Kilohopp</h3>
+      <p class="meta">L126</p>
+      <ul><li><span class="g b">B</span> E-Conductor</li></ul>
+    </article>
+    <article class="card">
+      <h3>Kilohopp</h3>
+      <p class="meta">L1</p>
+      <ul><li><span class="g s">S</span> Coach</li></ul>
+    </article>
+    <article class="card">
+      <h3>Kilohopp</h3>
+      <p class="meta">L1</p>
+      <ul>
+        <li><span class="g a">A</span> Lightning Affinity</li>
+        <li><span class="g a">A</span> Energetic</li>
+        <li><span class="g b">B</span> Coach</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Kilohopp</h3>
+      <p class="meta">L1</p>
+      <ul>
+        <li><span class="g b">B</span> Caffeinated</li>
+        <li><span class="g b">B</span> Gunner</li>
+        <li><span class="g a">A</span> Lightning Affinity</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Spinchilla</h3>
+      <p class="meta">L1 · dreamium template</p>
+      <ul>
+        <li><span class="g s">S</span> Dreamium Hunter</li>
+        <li><span class="g a">A</span> Dreamium Hunter</li>
+        <li><span class="g b">B</span> Dreamium Hunter</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Spinchilla</h3>
+      <p class="meta">L1</p>
+      <ul>
+        <li><span class="g s">S</span> Dreamium Hunter</li>
+        <li><span class="g a">A</span> Dreamium Hunter</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Axollium</h3>
+      <p class="meta">L1 · Steady stays in the box</p>
+      <ul>
+        <li><span class="g a">A</span> Steady</li>
+        <li><span class="g s">S</span> Dreamium Hunter</li>
+        <li><span class="g a">A</span> Dreamium Hunter</li>
+        <li><span class="g b">B</span> Dreamium Hunter</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Graffitty</h3>
+      <p class="meta">L1 · Sweet Dreams donor</p>
+      <ul><li><span class="g s">S</span> Sweet Dreams</li></ul>
+    </article>
+    <article class="card">
+      <h3>Graffitty</h3>
+      <p class="meta">L1 · leave this one out of Sweet Dreams breeds</p>
+      <ul>
+        <li><span class="g s">S</span> Sweet Dreams</li>
+        <li><span class="g s">S</span> Caffeinated</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Flouffant</h3>
+      <p class="meta">L1 · walker set, missing Caffeinated A</p>
+      <ul>
+        <li><span class="g s">S</span> Caffeinated</li>
+        <li><span class="g s">S</span> Supersonic</li>
+        <li><span class="g a">A</span> Fleet-Footed</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Flouffant</h3>
+      <p class="meta">L1 · has Caffeinated A</p>
+      <ul>
+        <li><span class="g a">A</span> Caffeinated</li>
+        <li><span class="g a">A</span> Fleet-Footed</li>
+        <li><span class="g s">S</span> Caffeinated</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Flouffant</h3>
+      <p class="meta">L1 · healing donor</p>
+      <ul><li><span class="g s">S</span> Healing Touch</li></ul>
+    </article>
+    <article class="card">
+      <h3>Flouffant</h3>
+      <p class="meta">L1 · Mean stays in the box</p>
+      <ul>
+        <li><span class="g s">S</span> Healing Touch</li>
+        <li><span class="g a">A</span> Healing Touch</li>
+        <li><span class="g b">B</span> Healing Touch</li>
+        <li><span class="g b">B</span> Mean</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Flouffant</h3>
+      <p class="meta">L1 · Clear-Headed is the Iron Will stand-in</p>
+      <ul><li><span class="g s">S</span> Clear-Headed</li></ul>
+    </article>
+    <article class="card">
+      <h3>Lendanear</h3>
+      <p class="meta">L1 · Sweet Dreams B can be the whole baby</p>
+      <ul>
+        <li><span class="g b">B</span> Healing Touch</li>
+        <li><span class="g a">A</span> Healing Touch</li>
+        <li><span class="g b">B</span> Sweet Dreams</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Wyvierno</h3>
+      <p class="meta">L111 · Bellow Fellow is in this pool</p>
+      <ul>
+        <li><span class="g s">S</span> Alchemist</li>
+        <li><span class="g a">A</span> Alchemist</li>
+        <li><span class="g b">B</span> Alchemist</li>
+        <li><span class="g a">A</span> Bellow Fellow</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Bruiseberry</h3>
+      <p class="meta">L1</p>
+      <ul>
+        <li><span class="g a">A</span> Crack Shot</li>
+        <li><span class="g b">B</span> Rooted</li>
+        <li><span class="g s">S</span> Coach</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Bruiseberry</h3>
+      <p class="meta">L101</p>
+      <ul>
+        <li><span class="g b">B</span> Stone Skull</li>
+        <li><span class="g a">A</span> Coach</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Bufonobi</h3>
+      <p class="meta">L246 · back-row fighter</p>
+      <ul>
+        <li><span class="g s">S</span> Blessed</li>
+        <li><span class="g s">S</span> Belligerent</li>
+        <li><span class="g s">S</span> Ruthless</li>
+        <li><span class="g s">S</span> Warlike</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Spinchilla</h3>
+      <p class="meta">L1 · holds two front-row traits, on a worker species</p>
+      <ul>
+        <li><span class="g s">S</span> Vigorous</li>
+        <li><span class="g s">S</span> Elusive</li>
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Spinchilla</h3>
+      <p class="meta">L1</p>
+      <ul>
+        <li><span class="g s">S</span> Elusive</li>
+        <li><span class="g s">S</span> Unshakeable</li>
+        <li><span class="g s">S</span> Unyielding</li>
+      </ul>
+    </article>
+  </div>
+
+  <h2>Other fighters on that scroll</h2>
+  <p class="lead">These were on the 9 Dec list. The portrait was not clear enough to name the species. Traits are what the card showed.</p>
+  <div class="grid">
+    <article class="card"><h3>Water L259</h3><ul><li><span class="g a">A</span> Energetic</li><li><span class="g s">S</span> Ruthless</li><li><span class="g s">S</span> Warlike</li><li><span class="g s">S</span> Belligerent</li></ul></article>
+    <article class="card"><h3>Water L237</h3><ul><li><span class="g s">S</span> Belligerent</li><li><span class="g a">A</span> Crack Shot</li><li><span class="g b">B</span> Stone Skull</li></ul></article>
+    <article class="card"><h3>Water L231</h3><ul><li><span class="g s">S</span> Belligerent</li><li><span class="g a">A</span> Hardy</li><li><span class="g s">S</span> Ruthless</li><li><span class="g s">S</span> Warlike</li></ul></article>
+    <article class="card"><h3>Water L210</h3><ul><li><span class="g s">S</span> Ruthless</li><li><span class="g s">S</span> Warlike</li></ul></article>
+    <article class="card"><h3>Electric L229</h3><ul><li><span class="g s">S</span> Ruthless</li><li><span class="g s">S</span> Warlike</li><li><span class="g s">S</span> Blessed</li></ul></article>
+    <article class="card"><h3>Electric L209</h3><ul><li><span class="g b">B</span> Rooted</li><li><span class="g s">S</span> Warlike</li></ul></article>
+    <article class="card"><h3>Electric L209</h3><ul><li><span class="g s">S</span> Robust</li><li><span class="g a">A</span> Slippery</li><li><span class="g a">A</span> Brutal</li></ul></article>
+    <article class="card"><h3>Electric L207</h3><ul><li><span class="g s">S</span> Fortunate</li><li><span class="g a">A</span> Combative</li><li><span class="g b">B</span> Durable</li></ul></article>
+  </div>
+</main>
+</body>
+</html>
