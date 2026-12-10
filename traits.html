@@ -12,6 +12,10 @@
   .lead { margin: 0 0 18px; color: #57534e; }
   h2 { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #c2410c; margin: 28px 0 10px; }
   a { color: #c2410c; }
+  nav.site { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 14px; font-size: 15px; }
+  nav.site a { font-weight: 700; text-decoration: none; }
+  nav.site a[aria-current="page"] { color: #1c1917; }
+  @media print { nav.site { display: none; } }
   table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden; }
   th, td { text-align: left; padding: 8px 12px; vertical-align: top; border-bottom: 1px solid #e7e5e4; }
   th { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #78716c; background: #fafaf9; }
@@ -34,8 +38,15 @@
 </head>
 <body>
 <main>
+  <nav class="site">
+    <a href="index.html">Home</a>
+    <a href="camp.html">Camp</a>
+    <a href="squads-print.html">Squads</a>
+    <a href="traits.html" aria-current="page">Traits</a>
+    <a href="breed.html">Nursery</a>
+    <a href="research.html">Research</a>
+  </nav>
   <h1>Traits — 9 Dec</h1>
-  <p class="lead"><a href="index.html">Camp</a> · <a href="squads-print.html">Squads</a></p>
   <p class="lead">Goal traits for camp work and for the squad. A trait counts as owned when that name and that grade showed on a pal in the 9 Dec breeding list. Sweet Dreams only counts at S. The four fight traits still missing are Diamond Skull S, Iron Will S, Deadeye S, and Heartless S.</p>
 
   <h2>S traits — work and fighting</h2>

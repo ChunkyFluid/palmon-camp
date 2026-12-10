@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Research order</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #ffffff; color: #1c1917; }
+  body { width: 1240px; font-family: Barlow, sans-serif; }
+  .sheet { padding: 28px 32px 36px; }
+  h1 {
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: 700;
+    font-size: 40px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin: 0 0 10px;
+  }
+  .jump {
+    border: 2px solid #c2410c;
+    padding: 8px 14px;
+    font-size: 16px;
+    margin-bottom: 16px;
+  }
+  .jump b { color: #c2410c; }
+  .row { display: flex; align-items: stretch; gap: 0; }
+  .row + .row { margin-top: 18px; }
+  .arrow {
+    width: 22px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #c2410c;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+  }
+  .card {
+    flex: 1;
+    border: 1px solid #d6d0c8;
+    min-height: 292px;
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #1c1917;
+    color: #ffffff;
+    padding: 8px 10px;
+  }
+  .num {
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: 700;
+    font-size: 26px;
+    color: #c2410c;
+    line-height: 1;
+  }
+  .tree {
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.05;
+  }
+  ol { list-style: none; margin: 0; padding: 10px 12px 12px; }
+  li {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    font-size: 15px;
+    line-height: 1.25;
+    padding: 5px 0;
+    border-top: 1px solid #eee8e1;
+  }
+  li:first-child { border-top: 0; }
+  li span {
+    flex: none;
+    width: 16px;
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: 700;
+    color: #c2410c;
+    font-size: 16px;
+  }
+  li.stop { color: #6b6258; }
+  .later { color: #6b6258; font-size: 13px; margin-top: 2px; }
+  nav.site { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 12px; font-family: Barlow, sans-serif; font-size: 15px; font-weight: 600; }
+  nav.site a { color: #c2410c; text-decoration: none; }
+  nav.site a[aria-current="page"] { color: #1c1917; }
+  @media print { nav.site { display: none; } }
+</style>
+</head>
+<body>
+  <article class="sheet">
+    <nav class="site">
+      <a href="index.html">Home</a>
+      <a href="camp.html">Camp</a>
+      <a href="squads-print.html">Squads</a>
+      <a href="traits.html">Traits</a>
+      <a href="breed.html">Nursery</a>
+      <a href="research.html" aria-current="page">Research</a>
+    </nav>
+    <h1>Research order</h1>
+    <div class="jump">If the <b>6th</b> or <b>7th</b> squad slot can be researched, that project jumps ahead of every other node.</div>
+
+    <div class="row">
+      <section class="card">
+        <div class="head"><div class="num">1</div><div class="tree">Development</div></div>
+        <ol>
+          <li><span>1</span>Quick Minds</li>
+          <li><span>2</span>Building Boost</li>
+          <li><span>3</span>Research Boost</li>
+          <li><span>4</span>Camp Orders: Ergonomics, Mobilization, Instabuild</li>
+          <li class="stop"><span>·</span>Training and Hospital only as high as a later node requires</li>
+        </ol>
+      </section>
+      <div class="arrow">→</div>
+      <section class="card">
+        <div class="head"><div class="num">2</div><div class="tree">Palmon slots</div></div>
+        <ol>
+          <li><span>1</span>6th squad slot</li>
+          <li><span>2</span>7th squad slot</li>
+          <li class="stop"><span>·</span>Do these the moment the Field Lab allows them</li>
+        </ol>
+      </section>
+      <div class="arrow">→</div>
+      <section class="card">
+        <div class="head"><div class="num">3</div><div class="tree">Growth</div></div>
+        <ol>
+          <li><span>1</span>Generation</li>
+          <li><span>2</span>Perfection</li>
+          <li><span>3</span>Inspiration</li>
+          <li><span>4</span>Small lumber, gold, and steel nodes on the way</li>
+          <li class="stop"><span>·</span>Stop this tree around halfway</li>
+        </ol>
+      </section>
+      <div class="arrow">→</div>
+      <section class="card">
+        <div class="head"><div class="num">4</div><div class="tree">Palmon stats</div></div>
+        <ol>
+          <li><span>1</span>Water Attack</li>
+          <li><span>2</span>Water Damage</li>
+          <li><span>3</span>Water HP</li>
+          <li><span>4</span>Water Defense</li>
+          <li class="stop"><span>·</span>Electric nodes when Mantleray is in the march</li>
+        </ol>
+      </section>
+    </div>
+
+    <div class="row">
+      <section class="card">
+        <div class="head"><div class="num">5</div><div class="tree">Squad 1</div></div>
+        <ol>
+          <li><span>1</span>Expanded Squad</li>
+          <li><span>2</span>Hunting Expeditions</li>
+          <li><span>3</span>Cull, once Guild Duel fights are the shortage</li>
+          <li class="stop"><span>·</span>Squads 2, 3, and 4 stay closed</li>
+        </ol>
+      </section>
+      <div class="arrow">→</div>
+      <section class="card">
+        <div class="head"><div class="num">6</div><div class="tree">Guild Duel</div></div>
+        <ol>
+          <li><span>1</span>Leave this tree on ordinary days</li>
+          <li><span>2</span>Spend Triumph Badge nodes on Guild Duel day 2</li>
+          <li class="stop"><span>·</span>Chests 6–9 are not a reason to park the queue here</li>
+        </ol>
+      </section>
+      <div class="arrow">→</div>
+      <section class="card">
+        <div class="head"><div class="num">7</div><div class="tree">Super Armigo</div></div>
+        <ol>
+          <li class="stop"><span>·</span>Opens after Guild Duel research hits 60%</li>
+          <li><span>1</span>Filler nodes only to the level that unlocks the next</li>
+          <li><span>2</span>Damage Enhancement</li>
+          <li><span>3</span>Damage Resistance</li>
+          <li><span>4</span>Advanced Training, level 9 Armigos</li>
+        </ol>
+      </section>
+      <div class="arrow">→</div>
+      <section class="card">
+        <div class="head"><div class="num">8</div><div class="tree">Field Lab 30</div></div>
+        <ol>
+          <li><span>1</span>Armigo Boost</li>
+          <li><span>2</span>Rally &amp; Attack</li>
+          <li><span>3</span>Camp Defense</li>
+          <li class="stop"><span>·</span>Season 2: Boss Palmon tree goes to the front</li>
+        </ol>
+      </section>
+    </div>
+  </article>
+</body>
+</html>
