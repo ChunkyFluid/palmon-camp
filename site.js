@@ -1,8 +1,11 @@
 (function () {
   var KEY = "palmon-ledger-v1";
   var FILTER_KEY = "palmon-ledger-filter";
+  var SEED_REV = 2;
   var SEED = {
     "camp-herculeaf-1": true,
+    "camp-herculeaf-2": true,
+    "camp-herculeaf-3": true,
     "camp-voltbolt-1": true,
     "camp-voltbolt-2": true,
     "camp-voltbolt-3": true,
@@ -21,19 +24,34 @@
     try {
       var raw = localStorage.getItem(KEY);
       if (!raw) {
-        var seeded = { version: 1, checks: SEED };
+        var seeded = { version: 1, seedRev: SEED_REV, checks: SEED };
         localStorage.setItem(KEY, JSON.stringify(seeded));
         return Object.assign({}, SEED);
       }
       var data = JSON.parse(raw);
-      return data && data.checks ? data.checks : {};
+      var stored = data && data.checks ? data.checks : {};
+      var rev = data && data.seedRev ? data.seedRev : 1;
+      if (rev < 2) {
+        stored["camp-herculeaf-1"] = true;
+        stored["camp-herculeaf-2"] = true;
+        stored["camp-herculeaf-3"] = true;
+        localStorage.setItem(KEY, JSON.stringify({ version: 1, seedRev: SEED_REV, checks: stored }));
+      }
+      return stored;
     } catch (err) {
       return {};
     }
   }
 
   function save() {
-    localStorage.setItem(KEY, JSON.stringify({ version: 1, checks: checks }));
+    var rev = SEED_REV;
+    try {
+      var prev = JSON.parse(localStorage.getItem(KEY) || "{}");
+      if (prev && prev.seedRev) rev = prev.seedRev;
+    } catch (err) {
+      rev = SEED_REV;
+    }
+    localStorage.setItem(KEY, JSON.stringify({ version: 1, seedRev: rev, checks: checks }));
   }
 
   function boxes() {
