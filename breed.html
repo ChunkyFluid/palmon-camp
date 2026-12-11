@@ -4,45 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nursery</title>
-<style>
-  * { box-sizing: border-box; }
-  body { margin: 0; background: #f4f1ea; color: #1c1917; font: 16px/1.35 Calibri, "Segoe UI", sans-serif; }
-  main { max-width: 880px; margin: 0 auto; padding: 24px 16px 56px; }
-  h1 { font-size: 30px; margin: 0 0 4px; }
-  .lead { margin: 0 0 18px; color: #57534e; }
-  h2 { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #c2410c; margin: 28px 0 10px; }
-  .breed { background: #fff; border-radius: 16px; padding: 14px 14px 12px; margin: 0 0 14px; }
-  .top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin-bottom: 10px; }
-  .top b { font-size: 18px; }
-  .wreath { font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
-  .purple { color: #7c3aed; }
-  .blue { color: #2563eb; }
-  .slots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .slot { border: 2px solid #e7e5e4; border-radius: 14px; padding: 10px 12px 12px; min-height: 148px; }
-  .slot.left { border-color: #fdba74; background: #fff7ed; }
-  .slot.right { border-color: #c4b5fd; background: #f5f3ff; }
-  .slot.request { background: #faf5ff; border-style: dashed; }
-  .who { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #a8a29e; margin-bottom: 4px; }
-  .name { font-size: 20px; font-weight: 700; margin: 0; }
-  .meta { color: #57534e; font-size: 13px; margin: 2px 0 8px; }
-  ul { list-style: none; margin: 0; padding: 0; }
-  li { margin: 2px 0; font-size: 14px; }
-  .g { display: inline-block; width: 1.1em; font-weight: 700; }
-  .s { color: #c2410c; }
-  .a { color: #7c3aed; }
-  .b { color: #2563eb; }
-  .keep { margin: 10px 0 0; font-size: 14px; color: #44403c; }
-  .ask { font-size: 18px; font-weight: 700; margin: 4px 0; }
-  a { color: #c2410c; }
-  nav.site { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 14px; font-size: 15px; }
-  nav.site a { font-weight: 700; text-decoration: none; }
-  nav.site a[aria-current="page"] { color: #1c1917; }
-  @media print { nav.site { display: none; } }
-  @media (max-width: 640px) { .slots { grid-template-columns: 1fr; } }
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<main>
+<header class="topbar">
+  <h1>Nursery</h1>
+  <p class="lead">Check a pair when that breed is finished. The next blue wreath and the next purple wreath move up. Parked and hold pairs stay off the next line until you are ready to spend them.</p>
   <nav class="site">
     <a href="index.html">Home</a>
     <a href="camp.html">Camp</a>
@@ -51,381 +18,279 @@
     <a href="breed.html" aria-current="page">Nursery</a>
     <a href="research.html">Research</a>
   </nav>
-  <h1>Nursery — 9 Dec</h1>
-  <p class="lead">The breeding counter is 1 blue, 0 purple, 0 gold. Spend the blue wreath on breed 6: Herculeaf with the four saw traits on the left, Herculeaf with the three wood traits on the right. Both are SR, so the egg is 3 hours. Every trait on both sides is one we want. Leave the Herculeaf that has Favored in the list. A Vulcanid, Voltbolt, or Maximito in either slot would ask for a purple wreath. The baby inherits a random 1 to 4 traits from the two parents. A short baby from this pair can go back in with the four-trait Herculeaf the next time a blue wreath shows up.</p>
+</header>
+<main class="wrap">
+  <div class="toolbar">
+    <button type="button" data-filter-set="open" aria-pressed="true">Still open</button>
+    <button type="button" data-filter-set="all" aria-pressed="false">All</button>
+    <button type="button" data-export>Download checks</button>
+    <label class="file-btn">Load checks<input type="file" data-import accept="application/json" hidden></label>
+  </div>
+  <div class="next-line">
+    <p><b>Next blue.</b> <span data-next="blue">6 Herculeaf</span></p>
+    <p><b>Next purple.</b> <span data-next="purple">2 Vulcanid</span></p>
+    <p>The 9 Dec counter was 1 blue, 0 purple, 0 gold. The baby is the left parent’s species. Traits are a random 1 to 4 from the combined pool. A pair is safe only when every trait on both sides is one you want.</p>
+  </div>
 
-  <h2>Purple wreaths — counter is 0, these wait</h2>
+  <p class="group-label">Purple</p>
 
-  <article class="breed">
-    <div class="top"><b>1 · Vulcanid — one finished</b><span class="wreath purple">Purple</span></div>
-    <div class="slots">
-      <div class="slot left">
-        <div class="who">Left</div>
-        <p class="name">Vulcanid</p>
-        <p class="meta">SSR · L1 · 0★</p>
-        <ul><li><span class="g s">S</span> Sweet Dreams</li></ul>
+  <details class="fold" data-fold data-lane="purple" data-need="1 Vulcanid — furnace set is on the Emboa">
+    <summary>
+      <span class="mark"><input type="checkbox" data-check="breed-1" aria-label="Breed 1 done"></span>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">1 · Vulcanid<small>One furnace set already exists, on the Emboa</small></span>
+      <span class="chip purple">Purple</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <div class="slots">
+        <div class="slot left"><div class="who">Left</div><p class="name">Vulcanid</p><p class="meta">SSR · L1 · 0★</p><ul><li><span class="g s">S</span> Sweet Dreams</li></ul></div>
+        <div class="slot right"><div class="who">Right</div><p class="name">Emboa</p><p class="meta">SR · L1 · 2★</p><ul><li><span class="g s">S</span> Forge Fanatic</li><li><span class="g a">A</span> Bellow Fellow</li><li><span class="g b">B</span> Anvil Adept</li><li><span class="g s">S</span> Sweet Dreams</li></ul></div>
       </div>
-      <div class="slot right">
-        <div class="who">Right</div>
-        <p class="name">Emboa</p>
-        <p class="meta">SR · L1 · 2★</p>
-        <ul>
-          <li><span class="g s">S</span> Forge Fanatic</li>
-          <li><span class="g a">A</span> Bellow Fellow</li>
-          <li><span class="g b">B</span> Anvil Adept</li>
-          <li><span class="g s">S</span> Sweet Dreams</li>
-        </ul>
+      <p class="keep">Keep Forge Fanatic S, Bellow Fellow A, Anvil Adept B, Sweet Dreams S. Those four are on the Emboa. This row starts checked so the next purple is the breed below.</p>
+    </div>
+  </details>
+
+  <details class="fold" data-fold data-lane="purple" data-need="2 Vulcanid × Emboa">
+    <summary>
+      <span class="mark"><input type="checkbox" data-check="breed-2" aria-label="Breed 2 done"></span>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">2 · Vulcanid<small>Next purple wreath</small></span>
+      <span class="chip purple">Purple</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <div class="slots">
+        <div class="slot left"><div class="who">Left</div><p class="name">Vulcanid</p><p class="meta">The L1 with only Sweet Dreams S, or the baby if it has only the furnace four</p><ul><li><span class="g s">S</span> Sweet Dreams</li></ul></div>
+        <div class="slot right"><div class="who">Right</div><p class="name">Emboa</p><p class="meta">SR · L1 · the furnace four</p><ul><li><span class="g s">S</span> Forge Fanatic</li><li><span class="g a">A</span> Bellow Fellow</li><li><span class="g b">B</span> Anvil Adept</li><li><span class="g s">S</span> Sweet Dreams</li></ul></div>
+      </div>
+      <p class="keep">Egg is 8 hours. Leave the Vulcanid whose only trait is Unyielding out of this pair. Vulcanid stays on the left so the baby is a Vulcanid.</p>
+    </div>
+  </details>
+
+  <details class="fold" data-fold data-lane="purple" data-need="3 Voltbolt">
+    <summary>
+      <span class="mark"><input type="checkbox" data-check="breed-3" aria-label="Breed 3 done"></span>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">3 · Voltbolt<small>Done · four copies on the Field Lab</small></span>
+      <span class="chip purple">Purple</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <div class="slots">
+        <div class="slot left"><div class="who">Left</div><p class="name">Voltbolt</p><p class="meta">SSR · L1 · 2★</p><ul><li><span class="g s">S</span> Prodigy</li><li><span class="g a">A</span> Prodigy</li><li><span class="g b">B</span> Prodigy</li><li><span class="g s">S</span> Sweet Dreams</li></ul></div>
+        <div class="slot right"><div class="who">Right</div><p class="name">Auktyke</p><p class="meta">SR · L1 · 4★</p><ul><li><span class="g s">S</span> Prodigy</li><li><span class="g a">A</span> Prodigy</li><li><span class="g b">B</span> Prodigy</li><li><span class="g s">S</span> Sweet Dreams</li></ul></div>
+      </div>
+      <p class="keep">Four Voltbolts have this set: one at L112 and three at L1.</p>
+    </div>
+  </details>
+
+  <details class="fold" data-fold data-lane="purple" data-need="4 Voltbolt again">
+    <summary>
+      <span class="mark"><input type="checkbox" data-check="breed-4" aria-label="Breed 4 done"></span>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">4 · Voltbolt again<small>Done</small></span>
+      <span class="chip purple">Purple</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <p class="keep">Same four: Prodigy S, A, B, and Sweet Dreams S.</p>
+    </div>
+  </details>
+
+  <details class="fold" data-fold data-lane="purple" data-hold="Parked" data-need="5 Maximito">
+    <summary>
+      <span class="mark"><input type="checkbox" data-check="breed-5" aria-label="Breed 5 done"></span>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">5 · Maximito<small>Parked · the L100 is enough for now</small></span>
+      <span class="chip purple">Purple</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <div class="slots">
+        <div class="slot left"><div class="who">Left</div><p class="name">Maximito</p><p class="meta">SSR · L56 · 2★</p><ul><li><span class="g s">S</span> Turbo Builder</li><li><span class="g a">A</span> Turbo Builder</li><li><span class="g b">B</span> Turbo Builder</li><li><span class="g s">S</span> Sweet Dreams</li></ul></div>
+        <div class="slot right"><div class="who">Right</div><p class="name">Graffitty</p><p class="meta">SR · L1 · 0★</p><ul><li><span class="g s">S</span> Sweet Dreams</li></ul></div>
+      </div>
+      <p class="keep">Three already have the four. The L100 has the three Turbo Builders plus Iron Skull A. Do not breed that L100. Iron Skull can be the whole baby. Check this only when you decide to chase the fourth perfect.</p>
+    </div>
+  </details>
+
+  <p class="group-label">Blue</p>
+
+  <details class="fold" data-fold data-lane="blue" data-need="6 Herculeaf — use the blue wreath">
+    <summary>
+      <span class="mark"><input type="checkbox" data-check="breed-6" aria-label="Breed 6 done"></span>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">6 · Herculeaf<small>Use the blue wreath here · 3 hours</small></span>
+      <span class="chip blue">Blue</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <div class="slots">
+        <div class="slot left"><div class="who">Left</div><p class="name">Herculeaf</p><p class="meta">SR · L1 · Wood Whiz S, Saw Savant A, Workshopper B, Sweet Dreams S</p><ul><li><span class="g s">S</span> Wood Whiz</li><li><span class="g a">A</span> Saw Savant</li><li><span class="g b">B</span> Workshopper</li><li><span class="g s">S</span> Sweet Dreams</li></ul></div>
+        <div class="slot right"><div class="who">Right</div><p class="name">Herculeaf</p><p class="meta">SR · L1 · the three wood traits, no fourth trait</p><ul><li><span class="g s">S</span> Wood Whiz</li><li><span class="g a">A</span> Saw Savant</li><li><span class="g b">B</span> Workshopper</li></ul></div>
+      </div>
+      <p class="keep">Leave the Herculeaf that has Favored A in the list. A short baby goes back in with the four-trait Herculeaf. A Vulcanid, Voltbolt, or Maximito in either slot would ask for a purple wreath.</p>
+    </div>
+  </details>
+
+  <details class="fold" data-fold data-lane="blue" data-need="7 Spinchilla">
+    <summary>
+      <span class="mark"><input type="checkbox" data-check="breed-7" aria-label="Breed 7 done"></span>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">7 · Spinchilla<small>Dreamium template</small></span>
+      <span class="chip blue">Blue</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <div class="slots">
+        <div class="slot left"><div class="who">Left</div><p class="name">Spinchilla</p><p class="meta">SR · L1 · 0★</p><ul><li><span class="g s">S</span> Dreamium Hunter</li><li><span class="g a">A</span> Dreamium Hunter</li><li><span class="g b">B</span> Dreamium Hunter</li></ul></div>
+        <div class="slot right"><div class="who">Right</div><p class="name">Graffitty</p><p class="meta">SR · L1 · only Sweet Dreams S</p><ul><li><span class="g s">S</span> Sweet Dreams</li></ul></div>
+      </div>
+      <p class="keep">Keep Dreamium Hunter S, A, B, and Sweet Dreams S.</p>
+    </div>
+  </details>
+
+  <details class="fold" data-fold data-lane="blue" data-need="8 Flouffant — guild Healing Touch A">
+    <summary>
+      <span class="mark"><input type="checkbox" data-check="breed-8" aria-label="Breed 8 done"></span>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">8 · Flouffant<small>Ask the guild for an SR with only Healing Touch A</small></span>
+      <span class="chip blue">Blue</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <div class="slots">
+        <div class="slot left"><div class="who">Left</div><p class="name">Flouffant</p><p class="meta">SR · L1 · only Healing Touch S</p><ul><li><span class="g s">S</span> Healing Touch</li></ul></div>
+        <div class="slot right request"><div class="who">Right · request</div><p class="name">Healing Touch A</p><p class="meta">Then request Healing Touch B the same way.</p></div>
+      </div>
+      <p class="keep">The Flouffant with Healing Touch S, A, B also has Mean B. That one stays out. Add Sweet Dreams S from the clean Graffitty only after the baby’s traits are all Healing Touch.</p>
+    </div>
+  </details>
+
+  <details class="fold" data-fold data-lane="blue" data-need="9 Kilohopp">
+    <summary>
+      <span class="mark"><input type="checkbox" data-check="breed-9" aria-label="Breed 9 done"></span>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">9 · Kilohopp<small>Coach template</small></span>
+      <span class="chip blue">Blue</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <div class="slots">
+        <div class="slot left"><div class="who">Left</div><p class="name">Kilohopp</p><p class="meta">SR · L1 · 0★</p><ul><li><span class="g s">S</span> Coach</li><li><span class="g a">A</span> Coach</li><li><span class="g b">B</span> Coach</li></ul></div>
+        <div class="slot right"><div class="who">Right</div><p class="name">Graffitty</p><p class="meta">SR · L1 · only Sweet Dreams S</p><ul><li><span class="g s">S</span> Sweet Dreams</li></ul></div>
+      </div>
+      <p class="keep">Keep Coach S, A, B, and Sweet Dreams S.</p>
+    </div>
+  </details>
+
+  <p class="group-label">After those eggs</p>
+
+  <details class="fold" data-fold data-lane="purple" data-after="breed-7" data-need="10 Axollium, after the Spinchilla">
+    <summary>
+      <span class="mark"><input type="checkbox" data-check="breed-10" aria-label="Breed 10 done"></span>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">10 · Axollium<small>Waits until breed 7 is checked</small></span>
+      <span class="chip purple">Purple</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <div class="slots">
+        <div class="slot left"><div class="who">Left</div><p class="name">Axollium</p><p class="meta">SSR · only Dreamium Hunter S and A</p><ul><li><span class="g s">S</span> Dreamium Hunter</li><li><span class="g a">A</span> Dreamium Hunter</li></ul></div>
+        <div class="slot right"><div class="who">Right</div><p class="name">Spinchilla from breed 7</p><p class="meta">Only the three hunters and Sweet Dreams S</p><ul><li><span class="g s">S</span> Dreamium Hunter</li><li><span class="g a">A</span> Dreamium Hunter</li><li><span class="g b">B</span> Dreamium Hunter</li><li><span class="g s">S</span> Sweet Dreams</li></ul></div>
+      </div>
+      <p class="keep">A short Axollium goes back in with the full Spinchilla. Leave the Axollium that also has Steady A in the box.</p>
+    </div>
+  </details>
+
+  <details class="fold" data-fold data-lane="purple" data-hold="Hold" data-need="11 Lendanear">
+    <summary>
+      <span class="mark"><input type="checkbox" data-check="breed-11" aria-label="Breed 11 done"></span>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">11 · Lendanear<small>Hold until a copy is only Healing Touch</small></span>
+      <span class="chip purple">Purple</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <div class="slots">
+        <div class="slot left"><div class="who">Left · not this one</div><p class="name">Lendanear</p><p class="meta">This copy can hatch as only Sweet Dreams B</p><ul><li><span class="g a">A</span> Healing Touch</li><li><span class="g b">B</span> Healing Touch</li><li><span class="g b">B</span> Sweet Dreams</li></ul></div>
+        <div class="slot right"><div class="who">Right · after breed 8</div><p class="name">Flouffant</p><p class="meta">Only Healing Touch S, A, B, and Sweet Dreams S</p></div>
+      </div>
+      <p class="keep">Wait for a Lendanear whose traits are all Healing Touch.</p>
+    </div>
+  </details>
+
+  <details class="fold" data-fold data-lane="purple" data-hold="Hold" data-need="12 Bruiseberry">
+    <summary>
+      <span class="mark"><input type="checkbox" data-check="breed-12" aria-label="Breed 12 done"></span>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">12 · Bruiseberry<small>Hold until a copy is only Coach</small></span>
+      <span class="chip purple">Purple</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <div class="slots">
+        <div class="slot left"><div class="who">Left · not this one</div><p class="name">Bruiseberry</p><p class="meta">Crack Shot or Rooted can be the whole baby</p><ul><li><span class="g a">A</span> Crack Shot</li><li><span class="g b">B</span> Rooted</li><li><span class="g s">S</span> Coach</li></ul></div>
+        <div class="slot right"><div class="who">Right · after breed 9</div><p class="name">Kilohopp</p><p class="meta">Coach S, A, B, and Sweet Dreams S</p></div>
+      </div>
+      <p class="keep">Every Bruiseberry egg is purple. Wait for a Bruiseberry whose traits are only Coach.</p>
+    </div>
+  </details>
+
+  <p class="group-label">Guild requests</p>
+
+  <details class="fold" data-fold data-lane="blue" data-need="13 Kilohopp — guild Electric Frenzy S">
+    <summary>
+      <span class="mark"><input type="checkbox" data-check="breed-13" aria-label="Breed 13 done"></span>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">13 · Kilohopp<small>Ask for an SR with only Electric Frenzy S</small></span>
+      <span class="chip blue">Blue</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <div class="slots">
+        <div class="slot left"><div class="who">Left</div><p class="name">Kilohopp</p><p class="meta">SR · L126 · 3★</p><ul><li><span class="g b">B</span> E-Conductor</li></ul></div>
+        <div class="slot right request"><div class="who">Right · request</div><p class="name">Electric Frenzy S</p><p class="meta">Then request Battery Pack B onto the baby that has both. Lightning Affinity A is already on another Kilohopp.</p></div>
       </div>
     </div>
-    <p class="keep">Keep Forge Fanatic S, Bellow Fellow A, Anvil Adept B, Sweet Dreams S. Those four are on the Emboa. The L1 Vulcanid with only Sweet Dreams S is the left parent.</p>
-  </article>
+  </details>
 
-  <article class="breed">
-    <div class="top"><b>2 · Vulcanid — next purple</b><span class="wreath purple">Purple</span></div>
-    <div class="slots">
-      <div class="slot left">
-        <div class="who">Left</div>
-        <p class="name">Vulcanid</p>
-        <p class="meta">The L1 0★ above, or the baby if it has only the furnace four</p>
-        <ul><li><span class="g s">S</span> Sweet Dreams</li></ul>
-      </div>
-      <div class="slot right">
-        <div class="who">Right</div>
-        <p class="name">Emboa</p>
-        <p class="meta">SR · L1 · Forge Fanatic S, Bellow Fellow A, Anvil Adept B, Sweet Dreams S</p>
-        <ul>
-          <li><span class="g s">S</span> Forge Fanatic</li>
-          <li><span class="g a">A</span> Bellow Fellow</li>
-          <li><span class="g b">B</span> Anvil Adept</li>
-          <li><span class="g s">S</span> Sweet Dreams</li>
-        </ul>
+  <details class="fold" data-fold data-lane="purple" data-hold="Hold" data-need="14 Wyvierno">
+    <summary>
+      <span class="mark"><input type="checkbox" data-check="breed-14" aria-label="Breed 14 done"></span>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">14 · Wyvierno<small>Hold until the traits are all Alchemist</small></span>
+      <span class="chip purple">Purple</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <div class="slots">
+        <div class="slot left"><div class="who">Left</div><p class="name">Wyvierno</p><p class="meta">SSR · Caffeinated B can be the whole baby</p><ul><li><span class="g a">A</span> Alchemist</li><li><span class="g b">B</span> Caffeinated</li></ul></div>
+        <div class="slot right request"><div class="who">Right · request</div><p class="name">Alchemist S</p><p class="meta">Request Alchemist B the same way next, once the parent is clean.</p></div>
       </div>
     </div>
-    <p class="keep">Keep the same four. Leave the Vulcanid whose only trait is Unyielding out of this pair. This is the next purple wreath.</p>
-  </article>
+  </details>
 
-  <article class="breed">
-    <div class="top"><b>3 · Voltbolt — done</b><span class="wreath purple">Purple</span></div>
-    <div class="slots">
-      <div class="slot left">
-        <div class="who">Left</div>
-        <p class="name">Voltbolt</p>
-        <p class="meta">SSR · L1 · 2★</p>
-        <ul>
-          <li><span class="g s">S</span> Prodigy</li>
-          <li><span class="g a">A</span> Prodigy</li>
-          <li><span class="g b">B</span> Prodigy</li>
-          <li><span class="g s">S</span> Sweet Dreams</li>
-        </ul>
+  <details class="fold" data-fold data-lane="blue" data-need="15 Graffitty — guild Caffeinated A">
+    <summary>
+      <span class="mark"><input type="checkbox" data-check="breed-15" aria-label="Breed 15 done"></span>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">15 · Graffitty<small>Ask for an SR with only Caffeinated A</small></span>
+      <span class="chip blue">Blue</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <div class="slots">
+        <div class="slot left"><div class="who">Left</div><p class="name">Graffitty</p><p class="meta">SR · L1 · Sweet Dreams S and Caffeinated S</p><ul><li><span class="g s">S</span> Sweet Dreams</li><li><span class="g s">S</span> Caffeinated</li></ul></div>
+        <div class="slot right request"><div class="who">Right · request</div><p class="name">Caffeinated A</p><p class="meta">Your only Caffeinated A is on Squeezel, and Squeezel is SSR.</p></div>
       </div>
-      <div class="slot right">
-        <div class="who">Right</div>
-        <p class="name">Auktyke</p>
-        <p class="meta">SR · L1 · 4★</p>
-        <ul>
-          <li><span class="g s">S</span> Prodigy</li>
-          <li><span class="g a">A</span> Prodigy</li>
-          <li><span class="g b">B</span> Prodigy</li>
-          <li><span class="g s">S</span> Sweet Dreams</li>
-        </ul>
-      </div>
+      <p class="keep">The baby can hatch as only Sweet Dreams S. Keep a baby whose traits are Caffeinated, then breed that one onward. Supersonic S and Fleet-Footed A are already together on a Flouffant.</p>
     </div>
-    <p class="keep">Keep Prodigy S, A, B, and Sweet Dreams S. Four Voltbolts have this set: one at L112 and three at L1. They are on the Field Lab. This breed is finished.</p>
-  </article>
+  </details>
 
-  <article class="breed">
-    <div class="top"><b>4 · Voltbolt again — done</b><span class="wreath purple">Purple</span></div>
-    <div class="slots">
-      <div class="slot left">
-        <div class="who">Left</div>
-        <p class="name">Voltbolt</p>
-        <p class="meta">SSR · L1 · 2★ · the lab four</p>
-        <ul>
-          <li><span class="g s">S</span> Prodigy</li>
-          <li><span class="g a">A</span> Prodigy</li>
-          <li><span class="g b">B</span> Prodigy</li>
-          <li><span class="g s">S</span> Sweet Dreams</li>
-        </ul>
-      </div>
-      <div class="slot right">
-        <div class="who">Right</div>
-        <p class="name">Auktyke</p>
-        <p class="meta">SR · L1 · 4★ · the lab four</p>
-        <ul>
-          <li><span class="g s">S</span> Prodigy</li>
-          <li><span class="g a">A</span> Prodigy</li>
-          <li><span class="g b">B</span> Prodigy</li>
-          <li><span class="g s">S</span> Sweet Dreams</li>
-        </ul>
-      </div>
-    </div>
-    <p class="keep">Keep the same four.</p>
-  </article>
-
-  <article class="breed">
-    <div class="top"><b>5 · Maximito — parked</b><span class="wreath purple">Purple</span></div>
-    <div class="slots">
-      <div class="slot left">
-        <div class="who">Left</div>
-        <p class="name">Maximito</p>
-        <p class="meta">SSR · L56 · 2★</p>
-        <ul>
-          <li><span class="g s">S</span> Turbo Builder</li>
-          <li><span class="g a">A</span> Turbo Builder</li>
-          <li><span class="g b">B</span> Turbo Builder</li>
-          <li><span class="g s">S</span> Sweet Dreams</li>
-        </ul>
-      </div>
-      <div class="slot right">
-        <div class="who">Right</div>
-        <p class="name">Graffitty</p>
-        <p class="meta">SR · L1 · 0★</p>
-        <ul><li><span class="g s">S</span> Sweet Dreams</li></ul>
-      </div>
-    </div>
-    <p class="keep">Keep Turbo Builder S, A, B, and Sweet Dreams S. Three already have these four. The L100 has the three Turbo Builders plus Iron Skull A, and that is enough for a build slot. A fourth perfect waits.</p>
-  </article>
-
-  <h2>Blue wreaths — your pals on both sides</h2>
-
-  <article class="breed">
-    <div class="top"><b>6 · Herculeaf — use the blue wreath here</b><span class="wreath blue">Blue</span></div>
-    <div class="slots">
-      <div class="slot left">
-        <div class="who">Left</div>
-        <p class="name">Herculeaf</p>
-        <p class="meta">SR · L1 · 2★</p>
-        <ul>
-          <li><span class="g s">S</span> Wood Whiz</li>
-          <li><span class="g a">A</span> Saw Savant</li>
-          <li><span class="g b">B</span> Workshopper</li>
-          <li><span class="g s">S</span> Sweet Dreams</li>
-        </ul>
-      </div>
-      <div class="slot right">
-        <div class="who">Right</div>
-        <p class="name">Herculeaf</p>
-        <p class="meta">SR · L1 · 3★</p>
-        <ul>
-          <li><span class="g s">S</span> Wood Whiz</li>
-          <li><span class="g a">A</span> Saw Savant</li>
-          <li><span class="g b">B</span> Workshopper</li>
-        </ul>
-      </div>
-    </div>
-    <p class="keep">9 Dec pair. Left is the L1 bear with Wood Whiz S, Saw Savant A, Workshopper B, and Sweet Dreams S. Right is the L1 bear with Wood Whiz S, Saw Savant A, and Workshopper B only. The bear that also has Favored A stays in the list. Keep the saw four.</p>
-  </article>
-
-  <article class="breed">
-    <div class="top"><b>7 · Spinchilla</b><span class="wreath blue">Blue</span></div>
-    <div class="slots">
-      <div class="slot left">
-        <div class="who">Left</div>
-        <p class="name">Spinchilla</p>
-        <p class="meta">SR · L1 · 0★</p>
-        <ul>
-          <li><span class="g s">S</span> Dreamium Hunter</li>
-          <li><span class="g a">A</span> Dreamium Hunter</li>
-          <li><span class="g b">B</span> Dreamium Hunter</li>
-        </ul>
-      </div>
-      <div class="slot right">
-        <div class="who">Right</div>
-        <p class="name">Graffitty</p>
-        <p class="meta">SR · L1 · 0★ · only Sweet Dreams S</p>
-        <ul><li><span class="g s">S</span> Sweet Dreams</li></ul>
-      </div>
-    </div>
-    <p class="keep">Keep Dreamium Hunter S, A, B, and Sweet Dreams S.</p>
-  </article>
-
-  <article class="breed">
-    <div class="top"><b>8 · Flouffant</b><span class="wreath blue">Blue, if they send an SR</span></div>
-    <div class="slots">
-      <div class="slot left">
-        <div class="who">Left</div>
-        <p class="name">Flouffant</p>
-        <p class="meta">SR · L1 · 0★ · only this trait</p>
-        <ul><li><span class="g s">S</span> Healing Touch</li></ul>
-      </div>
-      <div class="slot right request">
-        <div class="who">Right · request</div>
-        <p class="ask">Healing Touch A</p>
-        <p class="meta">Ask for an SR that has only this trait. Then request Healing Touch B the same way.</p>
-      </div>
-    </div>
-    <p class="keep">The Flouffant with Healing Touch S, A, B also has Mean B. Mean can be the only trait on the baby, so that Flouffant stays out of the nursery. Add Sweet Dreams S from the clean Graffitty only after the baby’s traits are all Healing Touch.</p>
-  </article>
-
-  <article class="breed">
-    <div class="top"><b>9 · Kilohopp</b><span class="wreath blue">Blue</span></div>
-    <div class="slots">
-      <div class="slot left">
-        <div class="who">Left</div>
-        <p class="name">Kilohopp</p>
-        <p class="meta">SR · L1 · 0★</p>
-        <ul>
-          <li><span class="g s">S</span> Coach</li>
-          <li><span class="g a">A</span> Coach</li>
-          <li><span class="g b">B</span> Coach</li>
-        </ul>
-      </div>
-      <div class="slot right">
-        <div class="who">Right</div>
-        <p class="name">Graffitty</p>
-        <p class="meta">SR · L1 · 0★ · only Sweet Dreams S</p>
-        <ul><li><span class="g s">S</span> Sweet Dreams</li></ul>
-      </div>
-    </div>
-    <p class="keep">Keep Coach S, A, B, and Sweet Dreams S.</p>
-  </article>
-
-  <h2>After those eggs — one purple each</h2>
-
-  <article class="breed">
-    <div class="top"><b>10 · Axollium</b><span class="wreath purple">Purple</span></div>
-    <div class="slots">
-      <div class="slot left">
-        <div class="who">Left</div>
-        <p class="name">Axollium</p>
-        <p class="meta">SSR · only these two traits</p>
-        <ul>
-          <li><span class="g s">S</span> Dreamium Hunter</li>
-          <li><span class="g a">A</span> Dreamium Hunter</li>
-        </ul>
-      </div>
-      <div class="slot right">
-        <div class="who">Right</div>
-        <p class="name">Spinchilla from breed 7</p>
-        <p class="meta">Only the three hunters and Sweet Dreams S</p>
-        <ul>
-          <li><span class="g s">S</span> Dreamium Hunter</li>
-          <li><span class="g a">A</span> Dreamium Hunter</li>
-          <li><span class="g b">B</span> Dreamium Hunter</li>
-          <li><span class="g s">S</span> Sweet Dreams</li>
-        </ul>
-      </div>
-    </div>
-    <p class="keep">Every trait in this pair is one we want. The baby may hatch with only one or two of them. Breed that short Axollium back with the full Spinchilla. Leave the Axollium that also has Steady A in the box. Steady can be the whole baby.</p>
-  </article>
-
-  <article class="breed">
-    <div class="top"><b>11 · Lendanear</b><span class="wreath purple">Hold the purple</span></div>
-    <div class="slots">
-      <div class="slot left">
-        <div class="who">Left · not this one</div>
-        <p class="name">Lendanear</p>
-        <p class="meta">SSR · this copy can hatch as only Sweet Dreams B</p>
-        <ul>
-          <li><span class="g a">A</span> Healing Touch</li>
-          <li><span class="g b">B</span> Healing Touch</li>
-          <li><span class="g b">B</span> Sweet Dreams</li>
-        </ul>
-      </div>
-      <div class="slot right">
-        <div class="who">Right · after breed 8</div>
-        <p class="name">Flouffant</p>
-        <p class="meta">Only Healing Touch S, A, B, and Sweet Dreams S</p>
-        <ul>
-          <li><span class="g s">S</span> Healing Touch</li>
-          <li><span class="g a">A</span> Healing Touch</li>
-          <li><span class="g b">B</span> Healing Touch</li>
-          <li><span class="g s">S</span> Sweet Dreams</li>
-        </ul>
-      </div>
-    </div>
-    <p class="keep">Wait for a Lendanear whose traits are all Healing Touch. The copy above puts Sweet Dreams B in the pool.</p>
-  </article>
-
-  <article class="breed">
-    <div class="top"><b>12 · Bruiseberry</b><span class="wreath purple">Hold the purple</span></div>
-    <div class="slots">
-      <div class="slot left">
-        <div class="who">Left · not this one</div>
-        <p class="name">Bruiseberry</p>
-        <p class="meta">SSR · Crack Shot or Rooted can be the whole baby</p>
-        <ul>
-          <li><span class="g a">A</span> Crack Shot</li>
-          <li><span class="g b">B</span> Rooted</li>
-          <li><span class="g s">S</span> Coach</li>
-        </ul>
-      </div>
-      <div class="slot right">
-        <div class="who">Right · after breed 9</div>
-        <p class="name">Kilohopp</p>
-        <p class="meta">Coach S, A, B, and Sweet Dreams S</p>
-        <ul>
-          <li><span class="g s">S</span> Coach</li>
-          <li><span class="g a">A</span> Coach</li>
-          <li><span class="g b">B</span> Coach</li>
-          <li><span class="g s">S</span> Sweet Dreams</li>
-        </ul>
-      </div>
-    </div>
-    <p class="keep">Bruiseberry is SSR, so every try is a purple wreath. Wait for a Bruiseberry whose traits are only Coach.</p>
-  </article>
-
-  <h2>Guild — request the right slot</h2>
-
-  <article class="breed">
-    <div class="top"><b>13 · Kilohopp</b><span class="wreath blue">Blue, if they send an SR</span></div>
-    <div class="slots">
-      <div class="slot left">
-        <div class="who">Left</div>
-        <p class="name">Kilohopp</p>
-        <p class="meta">SR · L126 · 3★</p>
-        <ul><li><span class="g b">B</span> E-Conductor</li></ul>
-      </div>
-      <div class="slot right request">
-        <div class="who">Right · request</div>
-        <p class="ask">Electric Frenzy S</p>
-        <p class="meta">Ask for an SR that has only this trait.</p>
-      </div>
-    </div>
-    <p class="keep">Then request Battery Pack B the same way, onto the baby that has E-Conductor B and Electric Frenzy S. Lightning Affinity A is already on another Kilohopp.</p>
-  </article>
-
-  <article class="breed">
-    <div class="top"><b>14 · Wyvierno</b><span class="wreath purple">Purple</span></div>
-    <div class="slots">
-      <div class="slot left">
-        <div class="who">Left</div>
-        <p class="name">Wyvierno</p>
-        <p class="meta">SSR</p>
-        <ul>
-          <li><span class="g a">A</span> Alchemist</li>
-          <li><span class="g b">B</span> Caffeinated</li>
-        </ul>
-      </div>
-      <div class="slot right request">
-        <div class="who">Right · request</div>
-        <p class="ask">Alchemist S</p>
-        <p class="meta">Ask for an SR that has only this trait. Request Alchemist B the same way next.</p>
-      </div>
-    </div>
-    <p class="keep">Caffeinated B is in the pool, so the baby can hatch as only Caffeinated B. Hold this purple until a Wyvierno’s traits are all Alchemist.</p>
-  </article>
-
-  <article class="breed">
-    <div class="top"><b>15 · Graffitty</b><span class="wreath blue">Blue, if they send an SR</span></div>
-    <div class="slots">
-      <div class="slot left">
-        <div class="who">Left</div>
-        <p class="name">Graffitty</p>
-        <p class="meta">SR · L1 · 0★</p>
-        <ul>
-          <li><span class="g s">S</span> Sweet Dreams</li>
-          <li><span class="g s">S</span> Caffeinated</li>
-        </ul>
-      </div>
-      <div class="slot right request">
-        <div class="who">Right · request</div>
-        <p class="ask">Caffeinated A</p>
-        <p class="meta">Ask for an SR that has only this trait. Your only copy is on Squeezel, and Squeezel is SSR.</p>
-      </div>
-    </div>
-    <p class="keep">Sweet Dreams S is also on this Graffitty, so the baby can hatch as only Sweet Dreams S. Keep a baby whose traits are Caffeinated, then breed that one onward. Supersonic S and Fleet-Footed A are already together on a Flouffant.</p>
-  </article>
+  <p class="hint">Checks stay in this browser. Download them if you want the same marks on another computer.</p>
 </main>
+<script src="site.js"></script>
 </body>
 </html>

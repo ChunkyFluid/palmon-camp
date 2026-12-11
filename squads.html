@@ -3,344 +3,220 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<title>Squad print sheet</title>
-<style>
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: #d6d3d1;
-    color: #1c1917;
-    font: 12px/1.2 Calibri, "Segoe UI", sans-serif;
-  }
-  a { color: #c2410c; }
-  .screen-note {
-    max-width: 8in;
-    margin: 14px auto 0;
-    color: #1c1917;
-    font-size: 15px;
-  }
-  .sheet {
-    width: 8in;
-    margin: 12px auto;
-    padding: 0.28in 0.3in 0.2in;
-    background: #fff;
-    box-shadow: 0 8px 24px rgba(28, 25, 23, 0.12);
-  }
-  h1 { font-size: 20px; margin: 0; }
-  .traits { margin: 4px 0 0; color: #44403c; font-size: 11px; }
-  .traits b { color: #c2410c; }
-  .squad { margin-top: 10px; break-inside: avoid; page-break-inside: avoid; }
-  h2 {
-    margin: 0 0 4px;
-    font-size: 12px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #c2410c;
-  }
-  .line { display: flex; align-items: center; gap: 6px; }
-  .line + .line { margin-top: 4px; }
-  .tag {
-    width: 42px;
-    flex: none;
-    font-size: 9px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #a8a29e;
-  }
-  .front .tag { color: #c2410c; }
-  .cards { flex: 1; display: flex; justify-content: center; gap: 6px; min-width: 0; }
-  .front .cards { width: 76%; flex: none; margin: 0 auto; }
-  .card { flex: 1; min-width: 0; text-align: center; }
-  img { width: 52px; height: 52px; object-fit: contain; display: block; margin: 0 auto; }
-  .name { font-size: 13px; font-weight: 700; }
-  .name span { color: #c2410c; margin-right: 3px; }
-  .evo, .gear, .skill { color: #57534e; font-size: 10.5px; }
-  @page { size: letter; margin: 0.45in; }
-  @media print {
-    body { background: #fff; }
-    .screen-note { display: none; }
-    .sheet {
-      width: auto;
-      margin: 0;
-      padding: 0;
-      box-shadow: none;
-      break-after: page;
-      page-break-after: always;
-    }
-    .sheet:last-child { break-after: auto; page-break-after: auto; }
-  }
-</style>
+<title>Squads</title>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-  <p class="screen-note"><a href="index.html">Home</a> · <a href="camp.html">Camp</a> · <a href="squads-print.html">Squads</a> · <a href="traits.html">Traits</a> · <a href="breed.html">Nursery</a> · <a href="research.html">Research</a></p>
+<header class="topbar">
+  <h1>Squads</h1>
+  <p class="lead">Four squads, 3 front and 4 back. Check a pal when you are done raising it. The lowest open number is the next one to level.</p>
+  <nav class="site">
+    <a href="index.html">Home</a>
+    <a href="camp.html">Camp</a>
+    <a href="squads-print.html" aria-current="page">Squads</a>
+    <a href="traits.html">Traits</a>
+    <a href="breed.html">Nursery</a>
+    <a href="research.html">Research</a>
+  </nav>
+</header>
+<main class="wrap">
+  <div class="toolbar">
+    <button type="button" data-filter-set="open" aria-pressed="true">Still open</button>
+    <button type="button" data-filter-set="all" aria-pressed="false">All</button>
+    <button type="button" data-export>Download checks</button>
+    <label class="file-btn">Load checks<input type="file" data-import accept="application/json" hidden></label>
+  </div>
+  <div class="next-line">
+    <p><b>Next to level.</b> <span data-next="squad">1 Ninjump</span></p>
+    <p>Front S: Vigorous, Diamond Skull, Unshakeable, Iron Will. Back S: Warlike, Deadeye, Blessed, Heartless. Front gear is Energy Barrier, then Mask of Justice. Back gear is Staff of Wonders, then Wishing Amulet, unless the row says otherwise.</p>
+  </div>
 
-  <section class="sheet">
-    <header>
-      <h1>Squads</h1>
-    </header>
-    <p class="traits"><b>S</b> Front: Vigorous +10% HP · Diamond Skull +15% crit damage reduction · Unshakeable +10% defense · Iron Will +8% tenacity</p>
-    <p class="traits"><b>S</b> Back: Warlike +10% attack · Deadeye +8% accuracy · Blessed +8% crit rate · Heartless +15% crit damage</p>
-
-    <div class="squad">
-      <h2>Water</h2>
-      <div class="line front">
-        <div class="tag">Front</div>
-        <div class="cards">
-          <article class="card">
-            <img src="portraits/dolphriend.png" alt="">
-            <div class="name"><span>2</span>Dolphriend</div>
-            <div class="evo">Adolphonis</div>
-            <div class="gear">Energy Barrier, then Mask</div>
-            <div class="skill">Rush Wave — stun one</div>
-          </article>
-          <article class="card">
-            <img src="portraits/gnashley.png" alt="">
-            <div class="name"><span>4</span>Gnashley</div>
-            <div class="evo">Gnashfin</div>
-            <div class="gear">Energy Barrier, then Mask</div>
-            <div class="skill">Tail Flurry — three hits</div>
-          </article>
-          <article class="card">
-            <img src="portraits/mammolith.png" alt="">
-            <div class="name"><span>5</span>Mammolith</div>
-            <div class="evo">Prismalith</div>
-            <div class="gear">Energy Barrier, then Mask</div>
-            <div class="skill">Avalanche Charge — stun line</div>
-          </article>
-        </div>
+  <details class="fold" data-fold data-need="Water">
+    <summary>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">Water<small>Level first</small></span>
+      <span class="grow"></span>
+      <span class="tally" data-tally>0/7</span>
+    </summary>
+    <div class="body">
+      <div class="row" data-row>
+        <label class="mark"><input type="checkbox" data-check="squad-dolphriend" data-order="2" data-label="2 Dolphriend" aria-label="Dolphriend done"></label>
+        <img src="portraits/dolphriend.png" alt="">
+        <div><strong><span class="ord">2</span>Dolphriend</strong><span class="sub">Front · Adolphonis · Energy Barrier, then Mask · Rush Wave — stun one</span></div>
       </div>
-      <div class="line back">
-        <div class="tag">Back</div>
-        <div class="cards">
-          <article class="card">
-            <img src="portraits/ninjump.png" alt="">
-            <div class="name"><span>1</span>Ninjump</div>
-            <div class="evo">Bufonobi</div>
-            <div class="gear">Staff, then Wishing Amulet</div>
-            <div class="skill">Strike Like a Waterfall</div>
-          </article>
-          <article class="card">
-            <img src="portraits/regalion.png" alt="">
-            <div class="name"><span>3</span>Regalion</div>
-            <div class="evo">Lionarch</div>
-            <div class="gear">Energy Barrier, then Mask</div>
-            <div class="skill">Surging Tides — aura ends if it dies</div>
-          </article>
-          <article class="card">
-            <img src="portraits/glacewing.png" alt="">
-            <div class="name"><span>6</span>Glacewing</div>
-            <div class="evo">Cryovern</div>
-            <div class="gear">Staff, then Wishing Amulet</div>
-            <div class="skill">Frostwing Blast — rush Evo III</div>
-          </article>
-          <article class="card">
-            <img src="portraits/sylphira.png" alt="">
-            <div class="name"><span>7</span>Sylphira</div>
-            <div class="evo">Abysphira</div>
-            <div class="gear">Staff, then Wishing Amulet</div>
-            <div class="skill">Sylphira's Ebb — enemy front</div>
-          </article>
-        </div>
+      <div class="row" data-row>
+        <label class="mark"><input type="checkbox" data-check="squad-gnashley" data-order="4" data-label="4 Gnashley" aria-label="Gnashley done"></label>
+        <img src="portraits/gnashley.png" alt="">
+        <div><strong><span class="ord">4</span>Gnashley</strong><span class="sub">Front · Gnashfin · Energy Barrier, then Mask · Tail Flurry — three hits</span></div>
+      </div>
+      <div class="row" data-row>
+        <label class="mark"><input type="checkbox" data-check="squad-mammolith" data-order="5" data-label="5 Mammolith" aria-label="Mammolith done"></label>
+        <img src="portraits/mammolith.png" alt="">
+        <div><strong><span class="ord">5</span>Mammolith</strong><span class="sub">Front · Prismalith · Energy Barrier, then Mask · Avalanche Charge — stun line. One only, Water only.</span></div>
+      </div>
+      <div class="row" data-row>
+        <label class="mark"><input type="checkbox" data-check="squad-ninjump" data-order="1" data-label="1 Ninjump" aria-label="Ninjump done"></label>
+        <img src="portraits/ninjump.png" alt="">
+        <div><strong><span class="ord">1</span>Ninjump</strong><span class="sub">Back · Bufonobi · Staff, then Wishing Amulet · Strike Like a Waterfall</span></div>
+      </div>
+      <div class="row" data-row>
+        <label class="mark"><input type="checkbox" data-check="squad-regalion" data-order="3" data-label="3 Regalion" aria-label="Regalion done"></label>
+        <img src="portraits/regalion.png" alt="">
+        <div><strong><span class="ord">3</span>Regalion</strong><span class="sub">Back · Lionarch · Energy Barrier, then Mask · Surging Tides — aura ends if it dies</span></div>
+      </div>
+      <div class="row" data-row>
+        <label class="mark"><input type="checkbox" data-check="squad-glacewing" data-order="6" data-label="6 Glacewing" aria-label="Glacewing done"></label>
+        <img src="portraits/glacewing.png" alt="">
+        <div><strong><span class="ord">6</span>Glacewing</strong><span class="sub">Back · Cryovern · Staff, then Wishing Amulet · Frostwing Blast — rush Evo III</span></div>
+      </div>
+      <div class="row" data-row>
+        <label class="mark"><input type="checkbox" data-check="squad-sylphira" data-order="7" data-label="7 Sylphira" aria-label="Sylphira done"></label>
+        <img src="portraits/sylphira.png" alt="">
+        <div><strong><span class="ord">7</span>Sylphira</strong><span class="sub">Back · Abysphira · Staff, then Wishing Amulet · Sylphira's Ebb — enemy front</span></div>
       </div>
     </div>
+  </details>
 
-    <div class="squad">
-      <h2>Electric</h2>
-      <div class="line front">
-        <div class="tag">Front</div>
-        <div class="cards">
-          <article class="card">
-            <img src="portraits/zapantis.png" alt="">
-            <div class="name"><span>9</span>Zapantis</div>
-            <div class="evo">Shockmantis</div>
-            <div class="gear">Energy Barrier, then Mask</div>
-            <div class="skill">Lightning Leap — paralyze back</div>
-          </article>
-          <article class="card">
-            <img src="portraits/fulgairy.png" alt="">
-            <div class="name"><span>10</span>Fulgairy</div>
-            <div class="evo">Keraunosaur</div>
-            <div class="gear">Energy Barrier, then Mask</div>
-            <div class="skill">Countervolt — up to 5 hits</div>
-          </article>
-          <article class="card">
-            <img src="portraits/barkplug.png" alt="">
-            <div class="name"><span>11</span>Barkplug</div>
-            <div class="evo">Wattweiler</div>
-            <div class="gear">Staff, then Wishing Amulet</div>
-            <div class="skill">Overcharge — one-target nuke</div>
-          </article>
-        </div>
+  <details class="fold" data-fold data-need="Electric">
+    <summary>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">Electric</span>
+      <span class="grow"></span>
+      <span class="tally" data-tally>0/7</span>
+    </summary>
+    <div class="body">
+      <div class="row" data-row>
+        <label class="mark"><input type="checkbox" data-check="squad-zapantis" data-order="9" data-label="9 Zapantis" aria-label="Zapantis done"></label>
+        <img src="portraits/zapantis.png" alt="">
+        <div><strong><span class="ord">9</span>Zapantis</strong><span class="sub">Front · Shockmantis · Energy Barrier, then Mask · Lightning Leap — paralyze back</span></div>
       </div>
-      <div class="line back">
-        <div class="tag">Back</div>
-        <div class="cards">
-          <article class="card">
-            <img src="portraits/mantleray.png" alt="">
-            <div class="name"><span>8</span>Mantleray</div>
-            <div class="evo">Sorceray</div>
-            <div class="gear">Staff, then Wishing Amulet</div>
-            <div class="skill">Electric Burst — three bombs</div>
-          </article>
-          <article class="card">
-            <img src="portraits/thundertooth.png" alt="">
-            <div class="name"><span>12</span>Thundertooth</div>
-            <div class="evo">Thundermane</div>
-            <div class="gear">Staff, then Wishing Amulet</div>
-            <div class="skill">Phantom Blitz — Evo III is enough</div>
-          </article>
-          <article class="card">
-            <img src="portraits/gryndarr.png" alt="">
-            <div class="name"><span>13</span>Gryndarr</div>
-            <div class="evo">Gryphonarch</div>
-            <div class="gear">Staff, then Wishing Amulet</div>
-            <div class="skill">Thunderous Wings — chain of 5</div>
-          </article>
-          <article class="card">
-            <img src="portraits/battereina.png" alt="">
-            <div class="name"><span>14</span>Battereina</div>
-            <div class="evo">Ampereina</div>
-            <div class="gear">Staff, then Wishing Amulet</div>
-            <div class="skill">Dynamic Discharge — back row</div>
-          </article>
-        </div>
+      <div class="row" data-row>
+        <label class="mark"><input type="checkbox" data-check="squad-fulgairy" data-order="10" data-label="10 Fulgairy" aria-label="Fulgairy done"></label>
+        <img src="portraits/fulgairy.png" alt="">
+        <div><strong><span class="ord">10</span>Fulgairy</strong><span class="sub">Front · Keraunosaur · Energy Barrier, then Mask · Countervolt — up to 5 hits</span></div>
+      </div>
+      <div class="row" data-row>
+        <label class="mark"><input type="checkbox" data-check="squad-barkplug" data-order="11" data-label="11 Barkplug" aria-label="Barkplug done"></label>
+        <img src="portraits/barkplug.png" alt="">
+        <div><strong><span class="ord">11</span>Barkplug</strong><span class="sub">Front · Wattweiler · Staff, then Wishing Amulet · Overcharge — one-target nuke</span></div>
+      </div>
+      <div class="row" data-row>
+        <label class="mark"><input type="checkbox" data-check="squad-mantleray" data-order="8" data-label="8 Mantleray" aria-label="Mantleray done"></label>
+        <img src="portraits/mantleray.png" alt="">
+        <div><strong><span class="ord">8</span>Mantleray</strong><span class="sub">Back · Sorceray · Staff, then Wishing Amulet · Electric Burst — three bombs</span></div>
+      </div>
+      <div class="row" data-row>
+        <label class="mark"><input type="checkbox" data-check="squad-thundertooth" data-order="12" data-label="12 Thundertooth" aria-label="Thundertooth done"></label>
+        <img src="portraits/thundertooth.png" alt="">
+        <div><strong><span class="ord">12</span>Thundertooth</strong><span class="sub">Back · Thundermane · Staff, then Wishing Amulet · Phantom Blitz — Evo III is enough</span></div>
+      </div>
+      <div class="row" data-row>
+        <label class="mark"><input type="checkbox" data-check="squad-gryndarr" data-order="13" data-label="13 Gryndarr" aria-label="Gryndarr done"></label>
+        <img src="portraits/gryndarr.png" alt="">
+        <div><strong><span class="ord">13</span>Gryndarr</strong><span class="sub">Back · Gryphonarch · Staff, then Wishing Amulet · Thunderous Wings — chain of 5</span></div>
+      </div>
+      <div class="row" data-row>
+        <label class="mark"><input type="checkbox" data-check="squad-battereina" data-order="14" data-label="14 Battereina" aria-label="Battereina done"></label>
+        <img src="portraits/battereina.png" alt="">
+        <div><strong><span class="ord">14</span>Battereina</strong><span class="sub">Back · Ampereina · Staff, then Wishing Amulet · Dynamic Discharge — back row</span></div>
       </div>
     </div>
-  </section>
+  </details>
 
-  <section class="sheet">
-    <header>
-      <h1>Squads</h1>
-    </header>
-    <p class="traits"><b>S</b> Front: Vigorous +10% HP · Diamond Skull +15% crit damage reduction · Unshakeable +10% defense · Iron Will +8% tenacity</p>
-    <p class="traits"><b>S</b> Back: Warlike +10% attack · Deadeye +8% accuracy · Blessed +8% crit rate · Heartless +15% crit damage</p>
-
-    <div class="squad">
-      <h2>Earth</h2>
-      <div class="line front">
-        <div class="tag">Front</div>
-        <div class="cards">
-          <article class="card">
-            <img src="portraits/ghillant.png" alt="">
-            <div class="name"><span>15</span>Ghillant</div>
-            <div class="evo">Chefeuillier</div>
-            <div class="gear">Energy Barrier, then Mask</div>
-            <div class="skill">Shadow Surge — soaks ally damage</div>
-          </article>
-          <article class="card">
-            <img src="portraits/statchew.png" alt="">
-            <div class="name"><span>18</span>Statchew</div>
-            <div class="evo">Anubeast</div>
-            <div class="gear">Energy Barrier, then Mask</div>
-            <div class="skill">Protective Roar — weaken front</div>
-          </article>
-          <article class="card">
-            <img src="portraits/baboom.png" alt="">
-            <div class="name"><span>21</span>Baboom</div>
-            <div class="evo">Rumbkey</div>
-            <div class="gear">Energy Barrier, then Mask</div>
-            <div class="skill">Power Strike — stun one</div>
-          </article>
-        </div>
+  <details class="fold" data-fold data-need="Earth">
+    <summary>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">Earth</span>
+      <span class="grow"></span>
+      <span class="tally" data-tally>0/7</span>
+    </summary>
+    <div class="body">
+      <div class="row" data-row>
+        <label class="mark"><input type="checkbox" data-check="squad-ghillant" data-order="15" data-label="15 Ghillant" aria-label="Ghillant done"></label>
+        <img src="portraits/ghillant.png" alt="">
+        <div><strong><span class="ord">15</span>Ghillant</strong><span class="sub">Front · Chefeuillier · Energy Barrier, then Mask · Shadow Surge — soaks ally damage</span></div>
       </div>
-      <div class="line back">
-        <div class="tag">Back</div>
-        <div class="cards">
-          <article class="card">
-            <img src="portraits/salamantis.png" alt="">
-            <div class="name"><span>16</span>Salamantis</div>
-            <div class="evo">Silvaurus</div>
-            <div class="gear">Staff, then Wishing Amulet</div>
-            <div class="skill">Blade Vortex — five targets</div>
-          </article>
-          <article class="card">
-            <img src="portraits/scorphelia.png" alt="">
-            <div class="name"><span>17</span>Scorphelia</div>
-            <div class="evo">Scorphelas</div>
-            <div class="gear">Staff, then Wishing Amulet</div>
-            <div class="skill">Desert Judgment — top two Attack</div>
-          </article>
-          <article class="card">
-            <img src="portraits/rootwarden.png" alt="">
-            <div class="name"><span>19</span>Rootwarden</div>
-            <div class="evo">Thornkeeper</div>
-            <div class="gear">Staff, then Wishing Amulet</div>
-            <div class="skill">Rootbind — entangle three</div>
-          </article>
-          <article class="card">
-            <img src="portraits/surveilynx.png" alt="">
-            <div class="name"><span>20</span>Surveilynx</div>
-            <div class="evo">Camouflynx</div>
-            <div class="gear">Staff, then Wishing Amulet</div>
-            <div class="skill">Shadow Step — fan of hits</div>
-          </article>
-        </div>
+      <div class="row" data-row>
+        <label class="mark"><input type="checkbox" data-check="squad-statchew" data-order="18" data-label="18 Statchew" aria-label="Statchew done"></label>
+        <img src="portraits/statchew.png" alt="">
+        <div><strong><span class="ord">18</span>Statchew</strong><span class="sub">Front · Anubeast · Energy Barrier, then Mask · Protective Roar — weaken front</span></div>
+      </div>
+      <div class="row" data-row>
+        <label class="mark"><input type="checkbox" data-check="squad-baboom" data-order="21" data-label="21 Baboom" aria-label="Baboom done"></label>
+        <img src="portraits/baboom.png" alt="">
+        <div><strong><span class="ord">21</span>Baboom</strong><span class="sub">Front · Rumbkey · Energy Barrier, then Mask · Power Strike — stun one. Stays on the squad and on the Table Saw.</span></div>
+      </div>
+      <div class="row" data-row>
+        <label class="mark"><input type="checkbox" data-check="squad-salamantis" data-order="16" data-label="16 Salamantis" aria-label="Salamantis done"></label>
+        <img src="portraits/salamantis.png" alt="">
+        <div><strong><span class="ord">16</span>Salamantis</strong><span class="sub">Back · Silvaurus · Staff, then Wishing Amulet · Blade Vortex — five targets</span></div>
+      </div>
+      <div class="row" data-row>
+        <label class="mark"><input type="checkbox" data-check="squad-scorphelia" data-order="17" data-label="17 Scorphelia" aria-label="Scorphelia done"></label>
+        <img src="portraits/scorphelia.png" alt="">
+        <div><strong><span class="ord">17</span>Scorphelia</strong><span class="sub">Back · Scorphelas · Staff, then Wishing Amulet · Desert Judgment — top two Attack</span></div>
+      </div>
+      <div class="row" data-row>
+        <label class="mark"><input type="checkbox" data-check="squad-rootwarden" data-order="19" data-label="19 Rootwarden" aria-label="Rootwarden done"></label>
+        <img src="portraits/rootwarden.png" alt="">
+        <div><strong><span class="ord">19</span>Rootwarden</strong><span class="sub">Back · Thornkeeper · Staff, then Wishing Amulet · Rootbind — entangle three</span></div>
+      </div>
+      <div class="row" data-row>
+        <label class="mark"><input type="checkbox" data-check="squad-surveilynx" data-order="20" data-label="20 Surveilynx" aria-label="Surveilynx done"></label>
+        <img src="portraits/surveilynx.png" alt="">
+        <div><strong><span class="ord">20</span>Surveilynx</strong><span class="sub">Back · Camouflynx · Staff, then Wishing Amulet · Shadow Step — fan of hits</span></div>
       </div>
     </div>
+  </details>
 
-    <div class="squad">
-      <h2>Fire</h2>
-      <div class="line front">
-        <div class="tag">Front</div>
-        <div class="cards">
-          <article class="card">
-            <img src="portraits/magmolin.png" alt="">
-            <div class="name"><span>22</span>Magmolin</div>
-            <div class="evo">Obsidrake</div>
-            <div class="gear">Staff, then Wishing Amulet</div>
-            <div class="skill">Lava Shock — burn three</div>
-          </article>
-          <article class="card">
-            <img src="portraits/rapheni.png" alt="">
-            <div class="name"><span>27</span>Rapheni</div>
-            <div class="evo">Pyronyx</div>
-            <div class="gear">Energy Barrier, then Mask</div>
-            <div class="skill">Radiant Charge — stun line</div>
-          </article>
-          <article class="card">
-            <img src="portraits/embergeist.png" alt="">
-            <div class="name"><span>28</span>Embergeist</div>
-            <div class="evo">Pyregeist</div>
-            <div class="gear">Energy Barrier, then Mask</div>
-            <div class="skill">Inferno Ward — flame shield</div>
-          </article>
-        </div>
+  <details class="fold" data-fold data-need="Fire">
+    <summary>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">Fire</span>
+      <span class="grow"></span>
+      <span class="tally" data-tally>0/7</span>
+    </summary>
+    <div class="body">
+      <div class="row" data-row>
+        <label class="mark"><input type="checkbox" data-check="squad-magmolin" data-order="22" data-label="22 Magmolin" aria-label="Magmolin done"></label>
+        <img src="portraits/magmolin.png" alt="">
+        <div><strong><span class="ord">22</span>Magmolin</strong><span class="sub">Front · Obsidrake · Staff, then Wishing Amulet · Lava Shock — burn three. Stays on the squad and on the Furnace.</span></div>
       </div>
-      <div class="line back">
-        <div class="tag">Back</div>
-        <div class="cards">
-          <article class="card">
-            <img src="portraits/hoofrit.png" alt="">
-            <div class="name"><span>23</span>Hoofrit</div>
-            <div class="evo">Flaries</div>
-            <div class="gear">Staff, then Wishing Amulet</div>
-            <div class="skill">Blazing Volley — stun burning back</div>
-          </article>
-          <article class="card">
-            <img src="portraits/revontulet.png" alt="">
-            <div class="name"><span>24</span>Revontulet</div>
-            <div class="evo">Vulpyrean</div>
-            <div class="gear">Staff, then Wishing Amulet</div>
-            <div class="skill">Burning Tails — fireballs</div>
-          </article>
-          <article class="card">
-            <img src="portraits/escarffier.png" alt="">
-            <div class="name"><span>25</span>Escarffier</div>
-            <div class="evo">Essaucier</div>
-            <div class="gear">Energy Barrier, then Mask</div>
-            <div class="skill">Bon Appétit — feeds Rage</div>
-          </article>
-          <article class="card">
-            <img src="portraits/hexkit.png" alt="">
-            <div class="name"><span>26</span>Hexkit</div>
-            <div class="evo">Cinderpurr</div>
-            <div class="gear">Staff, then Wishing Amulet</div>
-            <div class="skill">Infernal Grip — grab four</div>
-          </article>
-        </div>
+      <div class="row" data-row>
+        <label class="mark"><input type="checkbox" data-check="squad-rapheni" data-order="27" data-label="27 Rapheni" aria-label="Rapheni done"></label>
+        <img src="portraits/rapheni.png" alt="">
+        <div><strong><span class="ord">27</span>Rapheni</strong><span class="sub">Front · Pyronyx · Energy Barrier, then Mask · Radiant Charge — stun line</span></div>
+      </div>
+      <div class="row" data-row>
+        <label class="mark"><input type="checkbox" data-check="squad-embergeist" data-order="28" data-label="28 Embergeist" aria-label="Embergeist done"></label>
+        <img src="portraits/embergeist.png" alt="">
+        <div><strong><span class="ord">28</span>Embergeist</strong><span class="sub">Front · Pyregeist · Energy Barrier, then Mask · Inferno Ward — flame shield</span></div>
+      </div>
+      <div class="row" data-row>
+        <label class="mark"><input type="checkbox" data-check="squad-hoofrit" data-order="23" data-label="23 Hoofrit" aria-label="Hoofrit done"></label>
+        <img src="portraits/hoofrit.png" alt="">
+        <div><strong><span class="ord">23</span>Hoofrit</strong><span class="sub">Back · Flaries · Staff, then Wishing Amulet · Blazing Volley — stun burning back</span></div>
+      </div>
+      <div class="row" data-row>
+        <label class="mark"><input type="checkbox" data-check="squad-revontulet" data-order="24" data-label="24 Revontulet" aria-label="Revontulet done"></label>
+        <img src="portraits/revontulet.png" alt="">
+        <div><strong><span class="ord">24</span>Revontulet</strong><span class="sub">Back · Vulpyrean · Staff, then Wishing Amulet · Burning Tails — fireballs</span></div>
+      </div>
+      <div class="row" data-row>
+        <label class="mark"><input type="checkbox" data-check="squad-escarffier" data-order="25" data-label="25 Escarffier" aria-label="Escarffier done"></label>
+        <img src="portraits/escarffier.png" alt="">
+        <div><strong><span class="ord">25</span>Escarffier</strong><span class="sub">Back · Essaucier · Energy Barrier, then Mask · Bon Appétit — feeds Rage</span></div>
+      </div>
+      <div class="row" data-row>
+        <label class="mark"><input type="checkbox" data-check="squad-hexkit" data-order="26" data-label="26 Hexkit" aria-label="Hexkit done"></label>
+        <img src="portraits/hexkit.png" alt="">
+        <div><strong><span class="ord">26</span>Hexkit</strong><span class="sub">Back · Cinderpurr · Staff, then Wishing Amulet · Infernal Grip — grab four</span></div>
       </div>
     </div>
-  </section>
+  </details>
+
+  <p class="hint">Plunderjaw stays benched. Snowkami stays in the box. Checks stay in this browser.</p>
+</main>
+<script src="site.js"></script>
 </body>
 </html>

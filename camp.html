@@ -3,47 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Camp lineup</title>
-<style>
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: #f4f1ea;
-    color: #1c1917;
-    font: 16px/1.4 Calibri, "Segoe UI", sans-serif;
-  }
-  main { max-width: 820px; margin: 0 auto; padding: 28px 20px 48px; }
-  h1 { font-size: 32px; margin: 0 0 6px; }
-  p { margin: 0 0 22px; color: #57534e; }
-  .nav { margin: 0 0 8px; }
-  a { color: #c2410c; }
-  nav.site { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 14px; font-size: 15px; }
-  nav.site a { font-weight: 700; text-decoration: none; }
-  nav.site a[aria-current="page"] { color: #1c1917; }
-  @media print { nav.site { display: none; } }
-  article {
-    display: grid;
-    grid-template-columns: 88px 1fr;
-    gap: 12px 16px;
-    align-items: center;
-    padding: 14px 0;
-    border-top: 1px solid #e7e5e4;
-  }
-  img { width: 88px; height: 88px; object-fit: contain; }
-  h2 { font-size: 20px; margin: 0; }
-  h2 span { color: #c2410c; }
-  .job { color: #57534e; margin: 2px 0 8px; }
-  ul { list-style: none; margin: 0; padding: 0; }
-  li { margin: 2px 0; }
-  b { color: #c2410c; display: inline-block; width: 1.2em; }
-  em { font-style: normal; color: #57534e; }
-  h3 { font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; color: #c2410c; margin: 28px 0 8px; }
-  .shared { margin: 0 0 8px; }
-</style>
+<title>Camp</title>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<main>
-  <h1>Camp lineup</h1>
+<header class="topbar">
+  <h1>Camp</h1>
+  <p class="lead">Open a job, check each copy that already has the four traits, and the count moves. The first job still short stays marked Next.</p>
   <nav class="site">
     <a href="index.html">Home</a>
     <a href="camp.html" aria-current="page">Camp</a>
@@ -52,172 +18,308 @@
     <a href="breed.html">Nursery</a>
     <a href="research.html">Research</a>
   </nav>
-  <p>The Palmon for each job, how many, and the four traits.</p>
+</header>
+<main class="wrap">
+  <div class="toolbar">
+    <button type="button" data-filter-set="open" aria-pressed="true">Still open</button>
+    <button type="button" data-filter-set="all" aria-pressed="false">All</button>
+    <button type="button" data-export>Download checks</button>
+    <label class="file-btn">Load checks<input type="file" data-import accept="application/json" hidden></label>
+  </div>
+  <div class="next-line">
+    <p><b>Next job.</b> <span data-next="camp">Vulcanid</span></p>
+    <p data-short="camp"></p>
+  </div>
 
-  <article>
-    <img src="portraits/vulcanid.png" alt="">
-    <div>
-      <h2><span>4×</span> Vulcanid</h2>
-      <div class="job">Furnace</div>
-      <ul>
-        <li><b>S</b> Forge Fanatic <em>+30% steel</em></li>
-        <li><b>A</b> Bellow Fellow <em>+10% steel</em></li>
-        <li><b>B</b> Anvil Adept <em>+5% steel</em></li>
-        <li><b>S</b> Sweet Dreams <em>+15% sleep XP</em></li>
+  <details class="fold" data-fold data-lane="camp" data-need="Vulcanid">
+    <summary>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">Vulcanid<small>Furnace · 4 copies</small></span>
+      <span class="grow"></span>
+      <span class="tally" data-tally>0/4</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <ul class="traits">
+        <li><span class="g s">S</span> Forge Fanatic +30% steel</li>
+        <li><span class="g a">A</span> Bellow Fellow +10% steel</li>
+        <li><span class="g b">B</span> Anvil Adept +5% steel</li>
+        <li><span class="g s">S</span> Sweet Dreams +15% sleep XP</li>
       </ul>
+      <p class="note">Those four are on the Emboa. No Vulcanid has them yet. The next purple wreath is that Vulcanid with only Sweet Dreams S on the left, and the Emboa on the right.</p>
+      <label class="tick"><input type="checkbox" data-check="camp-vulcanid-1"> Copy 1</label>
+      <label class="tick"><input type="checkbox" data-check="camp-vulcanid-2"> Copy 2</label>
+      <label class="tick"><input type="checkbox" data-check="camp-vulcanid-3"> Copy 3</label>
+      <label class="tick"><input type="checkbox" data-check="camp-vulcanid-4"> Copy 4</label>
     </div>
-  </article>
+  </details>
 
-  <article>
-    <img src="portraits/herculeaf.png" alt="">
-    <div>
-      <h2><span>4×</span> Herculeaf</h2>
-      <div class="job">Table Saw</div>
-      <ul>
-        <li><b>S</b> Wood Whiz <em>+30% wood</em></li>
-        <li><b>A</b> Saw Savant <em>+10% wood</em></li>
-        <li><b>B</b> Workshopper <em>+5% wood</em></li>
-        <li><b>S</b> Sweet Dreams <em>+15% sleep XP</em></li>
+  <details class="fold" data-fold data-lane="camp" data-need="Herculeaf">
+    <summary>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">Herculeaf<small>Table Saw · 4 copies</small></span>
+      <span class="grow"></span>
+      <span class="tally" data-tally>0/4</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <ul class="traits">
+        <li><span class="g s">S</span> Wood Whiz +30% wood</li>
+        <li><span class="g a">A</span> Saw Savant +10% wood</li>
+        <li><span class="g b">B</span> Workshopper +5% wood</li>
+        <li><span class="g s">S</span> Sweet Dreams +15% sleep XP</li>
       </ul>
+      <p class="note">One L1 already has all four. That box starts checked. The other saw parent has the three wood traits and is missing Sweet Dreams. Leave the bear that also has Favored A out of the nursery.</p>
+      <label class="tick"><input type="checkbox" data-check="camp-herculeaf-1"> Four saw traits</label>
+      <label class="tick"><input type="checkbox" data-check="camp-herculeaf-2"> Copy 2</label>
+      <label class="tick"><input type="checkbox" data-check="camp-herculeaf-3"> Copy 3</label>
+      <label class="tick"><input type="checkbox" data-check="camp-herculeaf-4"> Copy 4</label>
     </div>
-  </article>
+  </details>
 
-  <article>
-    <img src="portraits/thunderclawd.png" alt="">
-    <div>
-      <h2><span>4×</span> Thunderclawd</h2>
-      <div class="job">Power Plant</div>
-      <ul>
-        <li><b>S</b> Electric Frenzy <em>+15% charge</em></li>
-        <li><b>A</b> Lightning Affinity <em>+10% charge</em></li>
-        <li><b>B</b> Battery Pack <em>+5% charge</em></li>
-        <li><b>B</b> E-Conductor <em>+3% charge</em></li>
+  <details class="fold" data-fold data-lane="camp" data-need="Thunderclawd">
+    <summary>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">Thunderclawd<small>Power Plant · 4 copies</small></span>
+      <span class="grow"></span>
+      <span class="tally" data-tally>0/4</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <ul class="traits">
+        <li><span class="g s">S</span> Electric Frenzy +15% charge</li>
+        <li><span class="g a">A</span> Lightning Affinity +10% charge</li>
+        <li><span class="g b">B</span> Battery Pack +5% charge</li>
+        <li><span class="g b">B</span> E-Conductor +3% charge</li>
       </ul>
+      <p class="note">No Sweet Dreams on this set. The 4 count is a placeholder until a camp count says otherwise.</p>
+      <label class="tick"><input type="checkbox" data-check="camp-thunderclawd-1"> Copy 1</label>
+      <label class="tick"><input type="checkbox" data-check="camp-thunderclawd-2"> Copy 2</label>
+      <label class="tick"><input type="checkbox" data-check="camp-thunderclawd-3"> Copy 3</label>
+      <label class="tick"><input type="checkbox" data-check="camp-thunderclawd-4"> Copy 4</label>
     </div>
-  </article>
+  </details>
 
-  <article>
-    <img src="portraits/voltbolt.png" alt="">
-    <div>
-      <h2><span>4×</span> Voltbolt</h2>
-      <div class="job">Field Lab</div>
-      <ul>
-        <li><b>S</b> Prodigy <em>−15 min research</em></li>
-        <li><b>A</b> Prodigy <em>−5 min research</em></li>
-        <li><b>B</b> Prodigy <em>−2 min research</em></li>
-        <li><b>S</b> Sweet Dreams <em>+15% sleep XP</em></li>
+  <details class="fold" data-fold data-lane="camp" data-need="Voltbolt">
+    <summary>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">Voltbolt<small>Field Lab · 4 copies</small></span>
+      <span class="grow"></span>
+      <span class="tally" data-tally>0/4</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <ul class="traits">
+        <li><span class="g s">S</span> Prodigy −15 min research</li>
+        <li><span class="g a">A</span> Prodigy −5 min research</li>
+        <li><span class="g b">B</span> Prodigy −2 min research</li>
+        <li><span class="g s">S</span> Sweet Dreams +15% sleep XP</li>
       </ul>
+      <p class="note">Finished. One L112 and three L1, all four traits. They start checked.</p>
+      <label class="tick"><input type="checkbox" data-check="camp-voltbolt-1"> L112</label>
+      <label class="tick"><input type="checkbox" data-check="camp-voltbolt-2"> L1</label>
+      <label class="tick"><input type="checkbox" data-check="camp-voltbolt-3"> L1</label>
+      <label class="tick"><input type="checkbox" data-check="camp-voltbolt-4"> L1</label>
     </div>
-  </article>
+  </details>
 
-  <article>
-    <img src="portraits/maximito.png" alt="">
-    <div>
-      <h2><span>4×</span> Maximito</h2>
-      <div class="job">Building</div>
-      <ul>
-        <li><b>S</b> Turbo Builder <em>−15 min build</em></li>
-        <li><b>A</b> Turbo Builder <em>−5 min build</em></li>
-        <li><b>B</b> Turbo Builder <em>−2 min build</em></li>
-        <li><b>S</b> Sweet Dreams <em>+15% sleep XP</em></li>
+  <details class="fold" data-fold data-lane="camp" data-need="Maximito">
+    <summary>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">Maximito<small>Building · 4 copies</small></span>
+      <span class="grow"></span>
+      <span class="tally" data-tally>0/4</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <ul class="traits">
+        <li><span class="g s">S</span> Turbo Builder −15 min build</li>
+        <li><span class="g a">A</span> Turbo Builder −5 min build</li>
+        <li><span class="g b">B</span> Turbo Builder −2 min build</li>
+        <li><span class="g s">S</span> Sweet Dreams +15% sleep XP</li>
       </ul>
+      <p class="note">Three perfect copies start checked. The L100 has Turbo Builder S, A, and B plus Iron Skull A. That one stays open. A fourth perfect is parked.</p>
+      <label class="tick"><input type="checkbox" data-check="camp-maximito-1"> Perfect</label>
+      <label class="tick"><input type="checkbox" data-check="camp-maximito-2"> Perfect</label>
+      <label class="tick"><input type="checkbox" data-check="camp-maximito-3"> Perfect</label>
+      <label class="tick"><input type="checkbox" data-check="camp-maximito-4"> Fourth perfect</label>
     </div>
-  </article>
+  </details>
 
-  <article>
-    <img src="portraits/bruiseberry.png" alt="">
-    <div>
-      <h2><span>4×</span> Bruiseberry</h2>
-      <div class="job">Armigo Hut</div>
-      <ul>
-        <li><b>S</b> Coach <em>−8% train time</em></li>
-        <li><b>A</b> Coach <em>−4% train time</em></li>
-        <li><b>B</b> Coach <em>−2% train time</em></li>
-        <li><b>S</b> Sweet Dreams <em>+15% sleep XP</em></li>
+  <details class="fold" data-fold data-lane="camp" data-need="Bruiseberry">
+    <summary>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">Bruiseberry<small>Armigo Hut · 4 copies</small></span>
+      <span class="grow"></span>
+      <span class="tally" data-tally>0/4</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <ul class="traits">
+        <li><span class="g s">S</span> Coach −8% train time</li>
+        <li><span class="g a">A</span> Coach −4% train time</li>
+        <li><span class="g b">B</span> Coach −2% train time</li>
+        <li><span class="g s">S</span> Sweet Dreams +15% sleep XP</li>
       </ul>
+      <p class="note">No clean parent yet. Hold the purple wreath until a Bruiseberry’s traits are only Coach.</p>
+      <label class="tick"><input type="checkbox" data-check="camp-bruiseberry-1"> Copy 1</label>
+      <label class="tick"><input type="checkbox" data-check="camp-bruiseberry-2"> Copy 2</label>
+      <label class="tick"><input type="checkbox" data-check="camp-bruiseberry-3"> Copy 3</label>
+      <label class="tick"><input type="checkbox" data-check="camp-bruiseberry-4"> Copy 4</label>
     </div>
-  </article>
+  </details>
 
-  <article>
-    <img src="portraits/lendanear.png" alt="">
-    <div>
-      <h2><span>4×</span> Lendanear</h2>
-      <div class="job">Hospital</div>
-      <ul>
-        <li><b>S</b> Healing Touch <em>−8% heal time</em></li>
-        <li><b>A</b> Healing Touch <em>−4% heal time</em></li>
-        <li><b>B</b> Healing Touch <em>−2% heal time</em></li>
-        <li><b>S</b> Sweet Dreams <em>+15% sleep XP</em></li>
+  <details class="fold" data-fold data-lane="camp" data-need="Lendanear">
+    <summary>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">Lendanear<small>Hospital · 4 copies</small></span>
+      <span class="grow"></span>
+      <span class="tally" data-tally>0/4</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <ul class="traits">
+        <li><span class="g s">S</span> Healing Touch −8% heal time</li>
+        <li><span class="g a">A</span> Healing Touch −4% heal time</li>
+        <li><span class="g b">B</span> Healing Touch −2% heal time</li>
+        <li><span class="g s">S</span> Sweet Dreams +15% sleep XP</li>
       </ul>
+      <p class="note">The current Lendanear also has Sweet Dreams B, so it stays out. Build the set on a Flouffant first.</p>
+      <label class="tick"><input type="checkbox" data-check="camp-lendanear-1"> Copy 1</label>
+      <label class="tick"><input type="checkbox" data-check="camp-lendanear-2"> Copy 2</label>
+      <label class="tick"><input type="checkbox" data-check="camp-lendanear-3"> Copy 3</label>
+      <label class="tick"><input type="checkbox" data-check="camp-lendanear-4"> Copy 4</label>
     </div>
-  </article>
+  </details>
 
-  <article>
-    <img src="portraits/axollium.png" alt="">
-    <div>
-      <h2><span>4×</span> Axollium</h2>
-      <div class="job">Dreamium Siever</div>
-      <ul>
-        <li><b>S</b> Dreamium Hunter <em>+8% dreamium</em></li>
-        <li><b>A</b> Dreamium Hunter <em>+5% dreamium</em></li>
-        <li><b>B</b> Dreamium Hunter <em>+2% dreamium</em></li>
-        <li><b>S</b> Sweet Dreams <em>+15% sleep XP</em></li>
+  <details class="fold" data-fold data-lane="camp" data-need="Axollium">
+    <summary>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">Axollium<small>Dreamium Siever · 4 copies</small></span>
+      <span class="grow"></span>
+      <span class="tally" data-tally>0/4</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <ul class="traits">
+        <li><span class="g s">S</span> Dreamium Hunter +8% dreamium</li>
+        <li><span class="g a">A</span> Dreamium Hunter +5% dreamium</li>
+        <li><span class="g b">B</span> Dreamium Hunter +2% dreamium</li>
+        <li><span class="g s">S</span> Sweet Dreams +15% sleep XP</li>
       </ul>
+      <p class="note">Breed the Spinchilla template on a blue wreath before spending a purple on Axollium. Leave any Axollium that has Steady in the box.</p>
+      <label class="tick"><input type="checkbox" data-check="camp-axollium-1"> Copy 1</label>
+      <label class="tick"><input type="checkbox" data-check="camp-axollium-2"> Copy 2</label>
+      <label class="tick"><input type="checkbox" data-check="camp-axollium-3"> Copy 3</label>
+      <label class="tick"><input type="checkbox" data-check="camp-axollium-4"> Copy 4</label>
     </div>
-  </article>
+  </details>
 
-  <article>
-    <img src="portraits/wyvierno.png" alt="">
-    <div>
-      <h2><span>4×</span> Wyvierno</h2>
-      <div class="job">Alchemy Lab</div>
-      <ul>
-        <li><b>S</b> Alchemist <em>+8% temperite</em></li>
-        <li><b>A</b> Alchemist <em>+5% temperite</em></li>
-        <li><b>B</b> Alchemist <em>+2% temperite</em></li>
-        <li><b>S</b> Sweet Dreams <em>+15% sleep XP</em></li>
+  <details class="fold" data-fold data-lane="camp" data-need="Wyvierno">
+    <summary>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">Wyvierno<small>Alchemy Lab · 4 copies</small></span>
+      <span class="grow"></span>
+      <span class="tally" data-tally>0/4</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <ul class="traits">
+        <li><span class="g s">S</span> Alchemist +8% temperite</li>
+        <li><span class="g a">A</span> Alchemist +5% temperite</li>
+        <li><span class="g b">B</span> Alchemist +2% temperite</li>
+        <li><span class="g s">S</span> Sweet Dreams +15% sleep XP</li>
       </ul>
+      <p class="note">Hold until a Wyvierno’s traits are all Alchemist. The L111 has Alchemist S, A, and B plus Bellow Fellow A.</p>
+      <label class="tick"><input type="checkbox" data-check="camp-wyvierno-1"> Copy 1</label>
+      <label class="tick"><input type="checkbox" data-check="camp-wyvierno-2"> Copy 2</label>
+      <label class="tick"><input type="checkbox" data-check="camp-wyvierno-3"> Copy 3</label>
+      <label class="tick"><input type="checkbox" data-check="camp-wyvierno-4"> Copy 4</label>
     </div>
-  </article>
+  </details>
 
-  <h3>Same four traits</h3>
-  <p class="shared"><b>S</b> Supersonic <em>+10% move</em> · <b>A</b> Fleet-Footed <em>+5% move</em> · <b>S</b> Caffeinated <em>−50% energy drain</em> · <b>A</b> Caffeinated <em>−25% energy drain</em></p>
+  <p class="group-label">Walkers</p>
+  <p class="note">Same four once the work skill is capped: Supersonic S +10% move, Fleet-Footed A +5% move, Caffeinated S energy 50% slower, Caffeinated A energy 25% slower. This set does not include Sweet Dreams.</p>
 
-  <article>
-    <img src="portraits/cerverdant.png" alt="">
-    <div>
-      <h2><span>4×</span> Cerverdant</h2>
-      <div class="job">Logging</div>
+  <details class="fold" data-fold data-lane="camp" data-need="Cerverdant">
+    <summary>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">Cerverdant<small>Logging · 4 copies</small></span>
+      <span class="grow"></span>
+      <span class="tally" data-tally>0/4</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <label class="tick"><input type="checkbox" data-check="camp-cerverdant-1"> Copy 1</label>
+      <label class="tick"><input type="checkbox" data-check="camp-cerverdant-2"> Copy 2</label>
+      <label class="tick"><input type="checkbox" data-check="camp-cerverdant-3"> Copy 3</label>
+      <label class="tick"><input type="checkbox" data-check="camp-cerverdant-4"> Copy 4</label>
     </div>
-  </article>
-  <article>
-    <img src="portraits/terrastudo.png" alt="">
-    <div>
-      <h2><span>4×</span> Terrastudo</h2>
-      <div class="job">Mine</div>
+  </details>
+
+  <details class="fold" data-fold data-lane="camp" data-need="Terrastudo">
+    <summary>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">Terrastudo<small>Mine · 4 copies</small></span>
+      <span class="grow"></span>
+      <span class="tally" data-tally>0/4</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <label class="tick"><input type="checkbox" data-check="camp-terrastudo-1"> Copy 1</label>
+      <label class="tick"><input type="checkbox" data-check="camp-terrastudo-2"> Copy 2</label>
+      <label class="tick"><input type="checkbox" data-check="camp-terrastudo-3"> Copy 3</label>
+      <label class="tick"><input type="checkbox" data-check="camp-terrastudo-4"> Copy 4</label>
     </div>
-  </article>
-  <article>
-    <img src="portraits/flouffant.png" alt="">
-    <div>
-      <h2><span>2×</span> Flouffant</h2>
-      <div class="job">Farm</div>
+  </details>
+
+  <details class="fold" data-fold data-lane="camp" data-need="Flouffant">
+    <summary>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">Flouffant<small>Farm · 2 copies</small></span>
+      <span class="grow"></span>
+      <span class="tally" data-tally>0/2</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <label class="tick"><input type="checkbox" data-check="camp-flouffant-1"> Copy 1</label>
+      <label class="tick"><input type="checkbox" data-check="camp-flouffant-2"> Copy 2</label>
     </div>
-  </article>
-  <article>
-    <img src="portraits/squeezel.png" alt="">
-    <div>
-      <h2><span>2×</span> Squeezel</h2>
-      <div class="job">Watering</div>
+  </details>
+
+  <details class="fold" data-fold data-lane="camp" data-need="Squeezel">
+    <summary>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">Squeezel<small>Watering · 2 copies</small></span>
+      <span class="grow"></span>
+      <span class="tally" data-tally>0/2</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <label class="tick"><input type="checkbox" data-check="camp-squeezel-1"> Copy 1</label>
+      <label class="tick"><input type="checkbox" data-check="camp-squeezel-2"> Copy 2</label>
     </div>
-  </article>
-  <article>
-    <img src="portraits/rotorlotor.png" alt="">
-    <div>
-      <h2><span>4×</span> Rotorlotor</h2>
-      <div class="job">Shop</div>
+  </details>
+
+  <details class="fold" data-fold data-lane="camp" data-need="Rotorlotor">
+    <summary>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">Rotorlotor<small>Shop · 4 copies</small></span>
+      <span class="grow"></span>
+      <span class="tally" data-tally>0/4</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <p class="note">The 4 count is a placeholder until a camp count says otherwise.</p>
+      <label class="tick"><input type="checkbox" data-check="camp-rotorlotor-1"> Copy 1</label>
+      <label class="tick"><input type="checkbox" data-check="camp-rotorlotor-2"> Copy 2</label>
+      <label class="tick"><input type="checkbox" data-check="camp-rotorlotor-3"> Copy 3</label>
+      <label class="tick"><input type="checkbox" data-check="camp-rotorlotor-4"> Copy 4</label>
     </div>
-  </article>
+  </details>
+
+  <p class="hint">Checks stay in this browser. Download them if you want the same marks on another computer. Uncheck a box to put that copy back on the list.</p>
 </main>
+<script src="site.js"></script>
 </body>
 </html>

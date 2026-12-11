@@ -2,194 +2,162 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Research order</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@500;600&display=swap" rel="stylesheet">
-<style>
-  * { box-sizing: border-box; }
-  html, body { margin: 0; background: #ffffff; color: #1c1917; }
-  body { width: 1240px; font-family: Barlow, sans-serif; }
-  .sheet { padding: 28px 32px 36px; }
-  h1 {
-    font-family: "Barlow Condensed", sans-serif;
-    font-weight: 700;
-    font-size: 40px;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    margin: 0 0 10px;
-  }
-  .jump {
-    border: 2px solid #c2410c;
-    padding: 8px 14px;
-    font-size: 16px;
-    margin-bottom: 16px;
-  }
-  .jump b { color: #c2410c; }
-  .row { display: flex; align-items: stretch; gap: 0; }
-  .row + .row { margin-top: 18px; }
-  .arrow {
-    width: 22px;
-    flex: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #c2410c;
-    font-family: "Barlow Condensed", sans-serif;
-    font-size: 28px;
-    font-weight: 700;
-  }
-  .card {
-    flex: 1;
-    border: 1px solid #d6d0c8;
-    min-height: 292px;
-  }
-  .head {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: #1c1917;
-    color: #ffffff;
-    padding: 8px 10px;
-  }
-  .num {
-    font-family: "Barlow Condensed", sans-serif;
-    font-weight: 700;
-    font-size: 26px;
-    color: #c2410c;
-    line-height: 1;
-  }
-  .tree {
-    font-family: "Barlow Condensed", sans-serif;
-    font-weight: 700;
-    font-size: 18px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    line-height: 1.05;
-  }
-  ol { list-style: none; margin: 0; padding: 10px 12px 12px; }
-  li {
-    display: flex;
-    gap: 8px;
-    align-items: baseline;
-    font-size: 15px;
-    line-height: 1.25;
-    padding: 5px 0;
-    border-top: 1px solid #eee8e1;
-  }
-  li:first-child { border-top: 0; }
-  li span {
-    flex: none;
-    width: 16px;
-    font-family: "Barlow Condensed", sans-serif;
-    font-weight: 700;
-    color: #c2410c;
-    font-size: 16px;
-  }
-  li.stop { color: #6b6258; }
-  .later { color: #6b6258; font-size: 13px; margin-top: 2px; }
-  nav.site { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 12px; font-family: Barlow, sans-serif; font-size: 15px; font-weight: 600; }
-  nav.site a { color: #c2410c; text-decoration: none; }
-  nav.site a[aria-current="page"] { color: #1c1917; }
-  @media print { nav.site { display: none; } }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research</title>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-  <article class="sheet">
-    <nav class="site">
-      <a href="index.html">Home</a>
-      <a href="camp.html">Camp</a>
-      <a href="squads-print.html">Squads</a>
-      <a href="traits.html">Traits</a>
-      <a href="breed.html">Nursery</a>
-      <a href="research.html" aria-current="page">Research</a>
-    </nav>
-    <h1>Research order</h1>
-    <div class="jump">If the <b>6th</b> or <b>7th</b> squad slot can be researched, that project jumps ahead of every other node.</div>
+<header class="topbar">
+  <h1>Research</h1>
+  <p class="lead">Open a tree and check a node when it is finished. If the 6th or 7th squad slot can be researched, that project jumps ahead of every other node.</p>
+  <nav class="site">
+    <a href="index.html">Home</a>
+    <a href="camp.html">Camp</a>
+    <a href="squads-print.html">Squads</a>
+    <a href="traits.html">Traits</a>
+    <a href="breed.html">Nursery</a>
+    <a href="research.html" aria-current="page">Research</a>
+  </nav>
+</header>
+<main class="wrap">
+  <div class="toolbar">
+    <button type="button" data-filter-set="open" aria-pressed="true">Still open</button>
+    <button type="button" data-filter-set="all" aria-pressed="false">All</button>
+    <button type="button" data-export>Download checks</button>
+    <label class="file-btn">Load checks<input type="file" data-import accept="application/json" hidden></label>
+  </div>
+  <div class="next-line">
+    <p><b>Next node.</b> <span data-next="research">Quick Minds</span></p>
+    <p>Squad slots 6 and 7 jump this line the moment the Field Lab allows them. Squads 2, 3, and 4 stay closed.</p>
+  </div>
 
-    <div class="row">
-      <section class="card">
-        <div class="head"><div class="num">1</div><div class="tree">Development</div></div>
-        <ol>
-          <li><span>1</span>Quick Minds</li>
-          <li><span>2</span>Building Boost</li>
-          <li><span>3</span>Research Boost</li>
-          <li><span>4</span>Camp Orders: Ergonomics, Mobilization, Instabuild</li>
-          <li class="stop"><span>·</span>Training and Hospital only as high as a later node requires</li>
-        </ol>
-      </section>
-      <div class="arrow">→</div>
-      <section class="card">
-        <div class="head"><div class="num">2</div><div class="tree">Palmon slots</div></div>
-        <ol>
-          <li><span>1</span>6th squad slot</li>
-          <li><span>2</span>7th squad slot</li>
-          <li class="stop"><span>·</span>Do these the moment the Field Lab allows them</li>
-        </ol>
-      </section>
-      <div class="arrow">→</div>
-      <section class="card">
-        <div class="head"><div class="num">3</div><div class="tree">Growth</div></div>
-        <ol>
-          <li><span>1</span>Generation</li>
-          <li><span>2</span>Perfection</li>
-          <li><span>3</span>Inspiration</li>
-          <li><span>4</span>Small lumber, gold, and steel nodes on the way</li>
-          <li class="stop"><span>·</span>Stop this tree around halfway</li>
-        </ol>
-      </section>
-      <div class="arrow">→</div>
-      <section class="card">
-        <div class="head"><div class="num">4</div><div class="tree">Palmon stats</div></div>
-        <ol>
-          <li><span>1</span>Water Attack</li>
-          <li><span>2</span>Water Damage</li>
-          <li><span>3</span>Water HP</li>
-          <li><span>4</span>Water Defense</li>
-          <li class="stop"><span>·</span>Electric nodes when Mantleray is in the march</li>
-        </ol>
-      </section>
+  <details class="fold" data-fold data-lane="research" data-need="Development">
+    <summary>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">1 · Development</span>
+      <span class="grow"></span>
+      <span class="tally" data-tally>0/4</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <label class="tick"><input type="checkbox" data-check="research-dev-1" data-label="Quick Minds"> Quick Minds</label>
+      <label class="tick"><input type="checkbox" data-check="research-dev-2" data-label="Building Boost"> Building Boost</label>
+      <label class="tick"><input type="checkbox" data-check="research-dev-3" data-label="Research Boost"> Research Boost</label>
+      <label class="tick"><input type="checkbox" data-check="research-dev-4" data-label="Camp Orders"> Camp Orders: Ergonomics, Mobilization, Instabuild</label>
+      <p class="note">Training and Hospital only as high as a later node requires.</p>
     </div>
+  </details>
 
-    <div class="row">
-      <section class="card">
-        <div class="head"><div class="num">5</div><div class="tree">Squad 1</div></div>
-        <ol>
-          <li><span>1</span>Expanded Squad</li>
-          <li><span>2</span>Hunting Expeditions</li>
-          <li><span>3</span>Cull, once Guild Duel fights are the shortage</li>
-          <li class="stop"><span>·</span>Squads 2, 3, and 4 stay closed</li>
-        </ol>
-      </section>
-      <div class="arrow">→</div>
-      <section class="card">
-        <div class="head"><div class="num">6</div><div class="tree">Guild Duel</div></div>
-        <ol>
-          <li><span>1</span>Leave this tree on ordinary days</li>
-          <li><span>2</span>Spend Triumph Badge nodes on Guild Duel day 2</li>
-          <li class="stop"><span>·</span>Chests 6–9 are not a reason to park the queue here</li>
-        </ol>
-      </section>
-      <div class="arrow">→</div>
-      <section class="card">
-        <div class="head"><div class="num">7</div><div class="tree">Super Armigo</div></div>
-        <ol>
-          <li class="stop"><span>·</span>Opens after Guild Duel research hits 60%</li>
-          <li><span>1</span>Filler nodes only to the level that unlocks the next</li>
-          <li><span>2</span>Damage Enhancement</li>
-          <li><span>3</span>Damage Resistance</li>
-          <li><span>4</span>Advanced Training, level 9 Armigos</li>
-        </ol>
-      </section>
-      <div class="arrow">→</div>
-      <section class="card">
-        <div class="head"><div class="num">8</div><div class="tree">Field Lab 30</div></div>
-        <ol>
-          <li><span>1</span>Armigo Boost</li>
-          <li><span>2</span>Rally &amp; Attack</li>
-          <li><span>3</span>Camp Defense</li>
-          <li class="stop"><span>·</span>Season 2: Boss Palmon tree goes to the front</li>
-        </ol>
-      </section>
+  <details class="fold" data-fold data-lane="research" data-need="Palmon slots">
+    <summary>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">2 · Palmon slots<small>Do these the moment the Field Lab allows them</small></span>
+      <span class="grow"></span>
+      <span class="tally" data-tally>0/2</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <label class="tick"><input type="checkbox" data-check="research-slot-6" data-label="6th squad slot"> 6th squad slot</label>
+      <label class="tick"><input type="checkbox" data-check="research-slot-7" data-label="7th squad slot"> 7th squad slot</label>
     </div>
-  </article>
+  </details>
+
+  <details class="fold" data-fold data-lane="research" data-need="Growth">
+    <summary>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">3 · Growth<small>Stop this tree around halfway</small></span>
+      <span class="grow"></span>
+      <span class="tally" data-tally>0/4</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <label class="tick"><input type="checkbox" data-check="research-growth-1" data-label="Generation"> Generation</label>
+      <label class="tick"><input type="checkbox" data-check="research-growth-2" data-label="Perfection"> Perfection</label>
+      <label class="tick"><input type="checkbox" data-check="research-growth-3" data-label="Inspiration"> Inspiration</label>
+      <label class="tick"><input type="checkbox" data-check="research-growth-4" data-label="Small resource nodes"> Small lumber, gold, and steel nodes on the way</label>
+    </div>
+  </details>
+
+  <details class="fold" data-fold data-lane="research" data-need="Palmon stats">
+    <summary>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">4 · Palmon stats</span>
+      <span class="grow"></span>
+      <span class="tally" data-tally>0/4</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <label class="tick"><input type="checkbox" data-check="research-stats-1" data-label="Water Attack"> Water Attack</label>
+      <label class="tick"><input type="checkbox" data-check="research-stats-2" data-label="Water Damage"> Water Damage</label>
+      <label class="tick"><input type="checkbox" data-check="research-stats-3" data-label="Water HP"> Water HP</label>
+      <label class="tick"><input type="checkbox" data-check="research-stats-4" data-label="Water Defense"> Water Defense</label>
+      <p class="note">Electric nodes when Mantleray is in the march.</p>
+    </div>
+  </details>
+
+  <details class="fold" data-fold data-lane="research" data-need="Squad 1">
+    <summary>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">5 · Squad 1<small>Squads 2, 3, and 4 stay closed</small></span>
+      <span class="grow"></span>
+      <span class="tally" data-tally>0/3</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <label class="tick"><input type="checkbox" data-check="research-squad-1" data-label="Expanded Squad"> Expanded Squad</label>
+      <label class="tick"><input type="checkbox" data-check="research-squad-2" data-label="Hunting Expeditions"> Hunting Expeditions</label>
+      <label class="tick"><input type="checkbox" data-check="research-squad-3" data-label="Cull"> Cull, once Guild Duel fights are the shortage</label>
+    </div>
+  </details>
+
+  <details class="fold" data-fold data-lane="research" data-need="Guild Duel">
+    <summary>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">6 · Guild Duel</span>
+      <span class="grow"></span>
+      <span class="tally" data-tally>0/1</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <p class="note">Leave this tree on ordinary days. Chests 6–9 are not a reason to park the queue here.</p>
+      <label class="tick"><input type="checkbox" data-check="research-duel-1" data-label="Triumph Badge nodes"> Triumph Badge nodes on Guild Duel day 2</label>
+    </div>
+  </details>
+
+  <details class="fold" data-fold data-lane="research" data-need="Super Armigo">
+    <summary>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">7 · Super Armigo<small>Opens after Guild Duel research hits 60%</small></span>
+      <span class="grow"></span>
+      <span class="tally" data-tally>0/4</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <label class="tick"><input type="checkbox" data-check="research-armigo-1" data-label="Filler nodes"> Filler nodes only to the level that unlocks the next</label>
+      <label class="tick"><input type="checkbox" data-check="research-armigo-2" data-label="Damage Enhancement"> Damage Enhancement</label>
+      <label class="tick"><input type="checkbox" data-check="research-armigo-3" data-label="Damage Resistance"> Damage Resistance</label>
+      <label class="tick"><input type="checkbox" data-check="research-armigo-4" data-label="Advanced Training"> Advanced Training, level 9 Armigos</label>
+    </div>
+  </details>
+
+  <details class="fold" data-fold data-lane="research" data-need="Field Lab 30">
+    <summary>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">8 · Field Lab 30</span>
+      <span class="grow"></span>
+      <span class="tally" data-tally>0/3</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <label class="tick"><input type="checkbox" data-check="research-lab-1" data-label="Armigo Boost"> Armigo Boost</label>
+      <label class="tick"><input type="checkbox" data-check="research-lab-2" data-label="Rally and Attack"> Rally &amp; Attack</label>
+      <label class="tick"><input type="checkbox" data-check="research-lab-3" data-label="Camp Defense"> Camp Defense</label>
+      <p class="note">Season 2: Boss Palmon tree goes to the front.</p>
+    </div>
+  </details>
+
+  <p class="hint">Checks stay in this browser. The 20 Nov snapshot had both research queues idle, so nothing here starts checked.</p>
+</main>
+<script src="site.js"></script>
 </body>
 </html>
