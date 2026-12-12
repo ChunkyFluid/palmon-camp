@@ -1,24 +1,26 @@
 (function () {
   var KEY = "palmon-ledger-v1";
   var FILTER_KEY = "palmon-ledger-filter";
-  var SEED_REV = 3;
+  var SEED_REV = 4;
   var SEED = {
-  "camp-herculeaf-1": true,
-  "camp-herculeaf-2": true,
-  "camp-herculeaf-3": true,
-  "camp-voltbolt-1": true,
-  "camp-voltbolt-2": true,
-  "camp-voltbolt-3": true,
-  "camp-voltbolt-4": true,
-  "camp-maximito-1": true,
-  "camp-maximito-2": true,
-  "camp-maximito-3": true,
-  "breed-1": true,
-  "breed-3": true,
-  "breed-4": true,
-  "lab-smolder": true,
-  "lab-squad1": true,
-  "lab-duel": true
+    "camp-herculeaf-1": true,
+    "camp-herculeaf-2": true,
+    "camp-herculeaf-3": true,
+    "camp-herculeaf-4": true,
+    "camp-voltbolt-1": true,
+    "camp-voltbolt-2": true,
+    "camp-voltbolt-3": true,
+    "camp-voltbolt-4": true,
+    "camp-maximito-1": true,
+    "camp-maximito-2": true,
+    "camp-maximito-3": true,
+    "breed-1": true,
+    "breed-3": true,
+    "breed-4": true,
+    "breed-6": true,
+    "lab-smolder": true,
+    "lab-squad1": true,
+    "lab-duel": true
   };
 
   var checks = load();
@@ -48,6 +50,11 @@
         stored["lab-smolder"] = true;
         stored["lab-squad1"] = true;
         stored["lab-duel"] = true;
+        changed = true;
+      }
+      if (rev < 4) {
+        stored["camp-herculeaf-4"] = true;
+        stored["breed-6"] = true;
         changed = true;
       }
       if (changed) {
