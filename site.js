@@ -1,21 +1,24 @@
 (function () {
   var KEY = "palmon-ledger-v1";
   var FILTER_KEY = "palmon-ledger-filter";
-  var SEED_REV = 2;
+  var SEED_REV = 3;
   var SEED = {
-    "camp-herculeaf-1": true,
-    "camp-herculeaf-2": true,
-    "camp-herculeaf-3": true,
-    "camp-voltbolt-1": true,
-    "camp-voltbolt-2": true,
-    "camp-voltbolt-3": true,
-    "camp-voltbolt-4": true,
-    "camp-maximito-1": true,
-    "camp-maximito-2": true,
-    "camp-maximito-3": true,
-    "breed-1": true,
-    "breed-3": true,
-    "breed-4": true
+  "camp-herculeaf-1": true,
+  "camp-herculeaf-2": true,
+  "camp-herculeaf-3": true,
+  "camp-voltbolt-1": true,
+  "camp-voltbolt-2": true,
+  "camp-voltbolt-3": true,
+  "camp-voltbolt-4": true,
+  "camp-maximito-1": true,
+  "camp-maximito-2": true,
+  "camp-maximito-3": true,
+  "breed-1": true,
+  "breed-3": true,
+  "breed-4": true,
+  "lab-smolder": true,
+  "lab-squad1": true,
+  "lab-duel": true
   };
 
   var checks = load();
@@ -31,10 +34,23 @@
       var data = JSON.parse(raw);
       var stored = data && data.checks ? data.checks : {};
       var rev = data && data.seedRev ? data.seedRev : 1;
+      var changed = false;
       if (rev < 2) {
         stored["camp-herculeaf-1"] = true;
         stored["camp-herculeaf-2"] = true;
         stored["camp-herculeaf-3"] = true;
+        changed = true;
+      }
+      if (rev < 3) {
+        Object.keys(stored).forEach(function (id) {
+          if (id.indexOf("research-") === 0) delete stored[id];
+        });
+        stored["lab-smolder"] = true;
+        stored["lab-squad1"] = true;
+        stored["lab-duel"] = true;
+        changed = true;
+      }
+      if (changed) {
         localStorage.setItem(KEY, JSON.stringify({ version: 1, seedRev: SEED_REV, checks: stored }));
       }
       return stored;
@@ -86,7 +102,7 @@
       fold.classList.remove("is-next");
     }
 
-    ["blue", "purple", "camp", "research"].forEach(function (lane) {
+    ["blue", "purple", "camp", "research", "q1", "q2"].forEach(function (lane) {
       var steps = document.querySelectorAll('[data-lane="' + lane + '"]');
       var picked = null;
       var waiting = null;

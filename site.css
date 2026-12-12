@@ -94,6 +94,7 @@ nav.site a[aria-current="page"] { color: #fff; }
   font-size: 15px;
 }
 
+.next-line + .next-line { margin-top: -6px; }
 .next-line b { color: var(--copper); }
 .next-line p { margin: 0; }
 .next-line p + p { margin-top: 4px; }
@@ -154,6 +155,7 @@ details.fold[open] .chev { transform: rotate(90deg); transform-origin: 2px 5px; 
 
 .is-next .state { color: var(--copper); }
 .is-done .state { color: var(--done); }
+details.fold[data-hold] .state { color: var(--hold); }
 
 .chip {
   font-size: 12px;

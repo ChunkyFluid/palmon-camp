@@ -9,7 +9,7 @@
 <body>
 <header class="topbar">
   <h1>Research</h1>
-  <p class="lead">Open a tree and check a node when it is finished. If the 6th or 7th squad slot can be researched, that project jumps ahead of every other node.</p>
+  <p class="lead">Two queues, from the trees on 12 Dec. Check a line when that node is finished at the level written on it. A 6th or 7th squad slot still jumps both queues if one can be researched. That scroll started in the element section, so no slot node was on screen.</p>
   <nav class="site">
     <a href="index.html">Home</a>
     <a href="camp.html">Camp</a>
@@ -26,137 +26,125 @@
     <button type="button" data-export>Download checks</button>
     <label class="file-btn">Load checks<input type="file" data-import accept="application/json" hidden></label>
   </div>
+
+  <p class="group-label">Do these two</p>
   <div class="next-line">
-    <p><b>Next node.</b> <span data-next="research">Quick Minds</span></p>
-    <p>Squad slots 6 and 7 jump this line the moment the Field Lab allows them. Squads 2, 3, and 4 stay closed.</p>
+    <p><b>Queue 1.</b> <span data-next="q1">Finish Quick Minds. Level 3 of 5 is running, then do 4 and 5</span></p>
+    <p>Development is 73%. This queue stays in that tree. After Quick Minds reads 5/5, take Building Boost if it is open. Take Research Boost if Building Boost is already maxed.</p>
+  </div>
+  <div class="next-line">
+    <p><b>Queue 2.</b> <span data-next="q2">Empower to 5</span></p>
+    <p>Palmon is 59%. Smoldering Life stays at 1. If that level is still in the lab, let it finish, then start Empower and take it to 5. That opens the next Water Attack level. Water Attack was at 3/5. The Water shield was at 1/5.</p>
   </div>
 
-  <details class="fold" data-fold data-lane="research" data-need="Development">
+  <details class="fold" data-fold data-lane="q1" data-need="Quick Minds">
     <summary>
       <span class="chev" aria-hidden="true"></span>
-      <span class="title">1 · Development</span>
-      <span class="grow"></span>
-      <span class="tally" data-tally>0/4</span>
-      <span class="state" data-state></span>
-    </summary>
-    <div class="body">
-      <label class="tick"><input type="checkbox" data-check="research-dev-1" data-label="Quick Minds"> Quick Minds</label>
-      <label class="tick"><input type="checkbox" data-check="research-dev-2" data-label="Building Boost"> Building Boost</label>
-      <label class="tick"><input type="checkbox" data-check="research-dev-3" data-label="Research Boost"> Research Boost</label>
-      <label class="tick"><input type="checkbox" data-check="research-dev-4" data-label="Camp Orders"> Camp Orders: Ergonomics, Mobilization, Instabuild</label>
-      <p class="note">Training and Hospital only as high as a later node requires.</p>
-    </div>
-  </details>
-
-  <details class="fold" data-fold data-lane="research" data-need="Palmon slots">
-    <summary>
-      <span class="chev" aria-hidden="true"></span>
-      <span class="title">2 · Palmon slots<small>Do these the moment the Field Lab allows them</small></span>
-      <span class="grow"></span>
-      <span class="tally" data-tally>0/2</span>
-      <span class="state" data-state></span>
-    </summary>
-    <div class="body">
-      <label class="tick"><input type="checkbox" data-check="research-slot-6" data-label="6th squad slot"> 6th squad slot</label>
-      <label class="tick"><input type="checkbox" data-check="research-slot-7" data-label="7th squad slot"> 7th squad slot</label>
-    </div>
-  </details>
-
-  <details class="fold" data-fold data-lane="research" data-need="Growth">
-    <summary>
-      <span class="chev" aria-hidden="true"></span>
-      <span class="title">3 · Growth<small>Stop this tree around halfway</small></span>
-      <span class="grow"></span>
-      <span class="tally" data-tally>0/4</span>
-      <span class="state" data-state></span>
-    </summary>
-    <div class="body">
-      <label class="tick"><input type="checkbox" data-check="research-growth-1" data-label="Generation"> Generation</label>
-      <label class="tick"><input type="checkbox" data-check="research-growth-2" data-label="Perfection"> Perfection</label>
-      <label class="tick"><input type="checkbox" data-check="research-growth-3" data-label="Inspiration"> Inspiration</label>
-      <label class="tick"><input type="checkbox" data-check="research-growth-4" data-label="Small resource nodes"> Small lumber, gold, and steel nodes on the way</label>
-    </div>
-  </details>
-
-  <details class="fold" data-fold data-lane="research" data-need="Palmon stats">
-    <summary>
-      <span class="chev" aria-hidden="true"></span>
-      <span class="title">4 · Palmon stats</span>
-      <span class="grow"></span>
-      <span class="tally" data-tally>0/4</span>
-      <span class="state" data-state></span>
-    </summary>
-    <div class="body">
-      <label class="tick"><input type="checkbox" data-check="research-stats-1" data-label="Water Attack"> Water Attack</label>
-      <label class="tick"><input type="checkbox" data-check="research-stats-2" data-label="Water Damage"> Water Damage</label>
-      <label class="tick"><input type="checkbox" data-check="research-stats-3" data-label="Water HP"> Water HP</label>
-      <label class="tick"><input type="checkbox" data-check="research-stats-4" data-label="Water Defense"> Water Defense</label>
-      <p class="note">Electric nodes when Mantleray is in the march.</p>
-    </div>
-  </details>
-
-  <details class="fold" data-fold data-lane="research" data-need="Squad 1">
-    <summary>
-      <span class="chev" aria-hidden="true"></span>
-      <span class="title">5 · Squad 1<small>Squads 2, 3, and 4 stay closed</small></span>
-      <span class="grow"></span>
-      <span class="tally" data-tally>0/3</span>
-      <span class="state" data-state></span>
-    </summary>
-    <div class="body">
-      <label class="tick"><input type="checkbox" data-check="research-squad-1" data-label="Expanded Squad"> Expanded Squad</label>
-      <label class="tick"><input type="checkbox" data-check="research-squad-2" data-label="Hunting Expeditions"> Hunting Expeditions</label>
-      <label class="tick"><input type="checkbox" data-check="research-squad-3" data-label="Cull"> Cull, once Guild Duel fights are the shortage</label>
-    </div>
-  </details>
-
-  <details class="fold" data-fold data-lane="research" data-need="Guild Duel">
-    <summary>
-      <span class="chev" aria-hidden="true"></span>
-      <span class="title">6 · Guild Duel</span>
+      <span class="title">Queue 1 · Quick Minds<small>Level 3 of 5 is in the lab</small></span>
       <span class="grow"></span>
       <span class="tally" data-tally>0/1</span>
       <span class="state" data-state></span>
     </summary>
     <div class="body">
-      <p class="note">Leave this tree on ordinary days. Chests 6–9 are not a reason to park the queue here.</p>
-      <label class="tick"><input type="checkbox" data-check="research-duel-1" data-label="Triumph Badge nodes"> Triumph Badge nodes on Guild Duel day 2</label>
+      <p class="note">Two levels just finished. Let level 3 finish, then research level 4, then level 5, on this same node. Check the box when the node reads 5/5.</p>
+      <label class="tick"><input type="checkbox" data-check="lab-qm" data-label="Finish Quick Minds. Level 3 of 5 is running, then do 4 and 5"> Quick Minds is 5/5</label>
     </div>
   </details>
 
-  <details class="fold" data-fold data-lane="research" data-need="Super Armigo">
+  <details class="fold" data-fold data-lane="q1" data-need="the Quick Minds node" data-after="lab-qm">
     <summary>
       <span class="chev" aria-hidden="true"></span>
-      <span class="title">7 · Super Armigo<small>Opens after Guild Duel research hits 60%</small></span>
+      <span class="title">Queue 1 · after Quick Minds<small>Stay in Development</small></span>
+      <span class="grow"></span>
+      <span class="tally" data-tally>0/1</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <p class="note">Building Boost if that node is open. Research Boost if Building Boost is already maxed. The inside of Development was not in the 12 Dec recording, so open the tree and take whichever of those two is lit.</p>
+      <label class="tick"><input type="checkbox" data-check="lab-dev-speed" data-label="Next Development speed node: Building Boost if it is open, otherwise Research Boost"> That speed node is finished</label>
+    </div>
+  </details>
+
+  <details class="fold" data-fold data-lane="q2" data-need="Empower">
+    <summary>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">Queue 2 · Empower<small>Smoldering Life stays at 1</small></span>
+      <span class="grow"></span>
+      <span class="tally" data-tally>0/2</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <p class="note">Smoldering Life 1 is the level that opens Empower 5. Leave Smoldering Life there. The Fire nodes already sitting at 4/5 stay there too.</p>
+      <label class="tick"><input type="checkbox" data-check="lab-smolder" data-label="Smoldering Life stays at 1"> Smoldering Life is at 1</label>
+      <label class="tick"><input type="checkbox" data-check="lab-empower" data-label="Empower to 5"> Empower is at 5</label>
+    </div>
+  </details>
+
+  <details class="fold" data-fold data-lane="q2" data-need="Water Attack" data-after="lab-empower">
+    <summary>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">Queue 2 · Water<small>Attack was 3/5. The shield was 1/5</small></span>
       <span class="grow"></span>
       <span class="tally" data-tally>0/4</span>
       <span class="state" data-state></span>
     </summary>
     <div class="body">
-      <label class="tick"><input type="checkbox" data-check="research-armigo-1" data-label="Filler nodes"> Filler nodes only to the level that unlocks the next</label>
-      <label class="tick"><input type="checkbox" data-check="research-armigo-2" data-label="Damage Enhancement"> Damage Enhancement</label>
-      <label class="tick"><input type="checkbox" data-check="research-armigo-3" data-label="Damage Resistance"> Damage Resistance</label>
-      <label class="tick"><input type="checkbox" data-check="research-armigo-4" data-label="Advanced Training"> Advanced Training, level 9 Armigos</label>
+      <p class="note">Check each line when that node reads 5/5. Water Attack is the sword that was at 3/5. Damage, then HP, then the shield. The shield was at 1/5, so Defense waits until the three above it are finished. Electric nodes wait until Mantleray is in the march.</p>
+      <label class="tick"><input type="checkbox" data-check="lab-water-atk" data-label="Water Attack to 5/5"> Water Attack is 5/5</label>
+      <label class="tick"><input type="checkbox" data-check="lab-water-dmg" data-label="Water Damage to 5/5"> Water Damage is 5/5</label>
+      <label class="tick"><input type="checkbox" data-check="lab-water-hp" data-label="Water HP to 5/5"> Water HP is 5/5</label>
+      <label class="tick"><input type="checkbox" data-check="lab-water-def" data-label="Water Defense to 5/5"> Water Defense is 5/5</label>
     </div>
   </details>
 
-  <details class="fold" data-fold data-lane="research" data-need="Field Lab 30">
+  <p class="group-label">The other trees</p>
+
+  <details class="fold" data-fold data-hold="Leave">
     <summary>
       <span class="chev" aria-hidden="true"></span>
-      <span class="title">8 · Field Lab 30</span>
+      <span class="title">Leave these<small>Growth, Squads 2–4, Armigo, Battle Path, Airship, Super Armigo</small></span>
       <span class="grow"></span>
-      <span class="tally" data-tally>0/3</span>
       <span class="state" data-state></span>
     </summary>
     <div class="body">
-      <label class="tick"><input type="checkbox" data-check="research-lab-1" data-label="Armigo Boost"> Armigo Boost</label>
-      <label class="tick"><input type="checkbox" data-check="research-lab-2" data-label="Rally and Attack"> Rally &amp; Attack</label>
-      <label class="tick"><input type="checkbox" data-check="research-lab-3" data-label="Camp Defense"> Camp Defense</label>
-      <p class="note">Season 2: Boss Palmon tree goes to the front.</p>
+      <p class="note">Growth is 72%. The top half is maxed. Leave the 4/5 and the 3/5 in the middle.</p>
+      <p class="note">Squad 2 is 51%. Squad 3 is 1%. Squad 4 is 53%. All three stay where they are.</p>
+      <p class="note">Armigo is 23%. The lower half is locked.</p>
+      <p class="note">Battle Path is 6%. One node is at 2/10.</p>
+      <p class="note">Airship Trading is 0% and stays closed.</p>
+      <p class="note">Super Armigo is 8%. One node is at 1/10, and the red thumb sits on an empty node. Damage Enhancement, Damage Resistance, and Advanced Training are still behind filler.</p>
     </div>
   </details>
 
-  <p class="hint">Checks stay in this browser. The 20 Nov snapshot had both research queues idle, so nothing here starts checked.</p>
+  <details class="fold" data-fold data-hold="Later">
+    <summary>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">After these two queues<small>Camp Orders, then the named combat nodes</small></span>
+      <span class="grow"></span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <p class="note">Camp Orders come after the Development speed nodes: Ergonomics, Mobilization, Instabuild. Training and Hospital only as high as a later node requires.</p>
+      <p class="note">Super Armigo’s useful nodes are Damage Enhancement, then Damage Resistance, then Advanced Training for level 9 Armigos. Filler on that tree only to the level that opens the next of those.</p>
+      <p class="note">Field Lab 30 opens Armigo Boost, Rally &amp; Attack, and Camp Defense. Those three wait until the lab is 30.</p>
+    </div>
+  </details>
+
+  <details class="fold" data-fold>
+    <summary>
+      <span class="chev" aria-hidden="true"></span>
+      <span class="title">Finished<small>Squad 1 and Guild Duel were maxed on 12 Dec</small></span>
+      <span class="grow"></span>
+      <span class="tally" data-tally>0/2</span>
+      <span class="state" data-state></span>
+    </summary>
+    <div class="body">
+      <label class="tick"><input type="checkbox" data-check="lab-squad1" data-label="Squad 1 is finished"> Squad 1 is finished. The nodes on screen were maxed, including the banner at the bottom.</label>
+      <label class="tick"><input type="checkbox" data-check="lab-duel" data-label="Guild Duel is finished"> Guild Duel is finished. The nodes on screen were maxed.</label>
+    </div>
+  </details>
+
+  <p class="hint">Checks stay in this browser. Refresh once so these 12 Dec marks replace the old research list. Smoldering Life, Squad 1, and Guild Duel start checked.</p>
 </main>
 <script src="site.js"></script>
 </body>
