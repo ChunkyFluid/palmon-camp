@@ -105,6 +105,7 @@
       for (var j = 0; j < inputs.length; j++) if (inputs[j].checked) done++;
       var tally = fold.querySelector("[data-tally]");
       if (tally) tally.textContent = done + "/" + inputs.length;
+      fold.style.setProperty("--pct", inputs.length ? Math.round((done / inputs.length) * 100) + "%" : "0%");
       fold.classList.toggle("is-done", inputs.length > 0 && done === inputs.length);
       fold.classList.remove("is-next");
     }
@@ -180,18 +181,165 @@
 
     var stateNodes = document.querySelectorAll("[data-fold] [data-state]");
     for (var t = 0; t < stateNodes.length; t++) {
-      var parent = stateNodes[t].closest("[data-fold]");
-      if (parent.classList.contains("is-done")) stateNodes[t].textContent = "Done";
-      else if (parent.classList.contains("is-next")) stateNodes[t].textContent = "Next";
-      else if (parent.hasAttribute("data-hold")) stateNodes[t].textContent = parent.getAttribute("data-hold");
-      else if (blocked(parent)) stateNodes[t].textContent = "Waiting";
-      else stateNodes[t].textContent = "Later";
+      stateNodes[t].textContent = foldState(stateNodes[t].closest("[data-fold]"));
+    }
+    paintOverview();
+  }
+
+  function foldState(fold) {
+    if (fold.classList.contains("is-done")) return "Done";
+    if (fold.classList.contains("is-next")) return "Next";
+    if (fold.hasAttribute("data-hold")) return fold.getAttribute("data-hold");
+    if (blocked(fold)) return "Waiting";
+    return "Later";
+  }
+
+  function gradeOf(li) {
+    var g = li.querySelector(".g");
+    if (!g) return "";
+    if (g.classList.contains("s")) return "s";
+    if (g.classList.contains("a")) return "a";
+    if (g.classList.contains("b")) return "b";
+    return "";
+  }
+
+  function chip(grade, text) {
+    var span = document.createElement("span");
+    if (grade) span.className = grade;
+    span.textContent = text;
+    span.title = text;
+    return span;
+  }
+
+  function buildOverview() {
+    var body = document.querySelector("[data-overview]");
+    if (!body) return;
+    var lane = body.getAttribute("data-overview");
+    var folds = document.querySelectorAll('[data-lane="' + lane + '"]');
+    for (var i = 0; i < folds.length; i++) {
+      var fold = folds[i];
+      var small = fold.querySelector(".title small");
+      var place = small ? small.textContent.split("·")[0].trim() : "";
+      var group = fold.getAttribute("data-group") || "";
+      var row = document.createElement("tr");
+      row.setAttribute("data-srow", "");
+      row._fold = fold;
+
+      var cells = [place, group, fold.getAttribute("data-need") || ""];
+      cells.forEach(function (text, n) {
+        var td = document.createElement("td");
+        td.textContent = text;
+        if (n === 1) td.className = "cat";
+        if (n === 2) td.className = "who-cell";
+        row.appendChild(td);
+      });
+
+      var items = fold.querySelectorAll("ul.traits li");
+      var ranks = document.createElement("td");
+      var rankBox = document.createElement("span");
+      rankBox.className = "ranks";
+      var loadoutCell = document.createElement("td");
+      var loadout = document.createElement("div");
+      loadout.className = "loadout";
+      for (var j = 0; j < items.length; j++) {
+        var grade = gradeOf(items[j]);
+        var r = document.createElement("span");
+        r.className = grade ? "r" + grade : "";
+        r.textContent = grade ? grade.toUpperCase() : "·";
+        rankBox.appendChild(r);
+        var full = items[j].textContent.replace(/^\s*[SAB]\s+/, "").trim();
+        var name = full.split(/\s(?=[+\u2212-]|energy\b)/)[0];
+        var piece = chip(grade, (grade ? grade.toUpperCase() + " " : "") + name);
+        piece.title = full;
+        loadout.appendChild(piece);
+      }
+      ranks.appendChild(rankBox);
+      loadoutCell.appendChild(loadout);
+
+      var copies = document.createElement("td");
+      copies.className = "num";
+      copies.setAttribute("data-copies", "");
+      var status = document.createElement("td");
+      status.innerHTML = '<span class="pill" data-pill></span>';
+
+      row.appendChild(ranks);
+      row.appendChild(copies);
+      row.appendChild(loadoutCell);
+      row.appendChild(status);
+      row.addEventListener("click", function () {
+        var target = this._fold;
+        target.open = true;
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      body.appendChild(row);
+    }
+  }
+
+  function paintOverview() {
+    var rows = document.querySelectorAll("[data-overview] tr[data-srow]");
+    for (var i = 0; i < rows.length; i++) {
+      var fold = rows[i]._fold;
+      if (!fold) continue;
+      var tally = fold.querySelector("[data-tally]");
+      rows[i].querySelector("[data-copies]").textContent = tally ? tally.textContent : "";
+      var state = foldState(fold);
+      var pill = rows[i].querySelector("[data-pill]");
+      pill.textContent = state;
+      pill.className = "pill" + (state === "Done" ? " done" : state === "Next" ? " next" : "");
+      rows[i].classList.toggle("is-done", fold.classList.contains("is-done"));
+      rows[i].classList.toggle("is-next", fold.classList.contains("is-next"));
+    }
+  }
+
+  var FRONT = [["s", "Vigorous"], ["s", "Diamond Skull"], ["s", "Unshakeable"], ["s", "Iron Will"]];
+  var BACK = [["s", "Warlike"], ["s", "Deadeye"], ["s", "Blessed"], ["s", "Heartless"]];
+
+  function decorateSquadRows() {
+    var rows = document.querySelectorAll(".row[data-row]");
+    for (var i = 0; i < rows.length; i++) {
+      var sub = rows[i].querySelector(".sub");
+      if (!sub || rows[i].querySelector(".loadout")) continue;
+      var text = sub.textContent.trim();
+      var side = text.indexOf("Front") === 0 ? "front" : text.indexOf("Back") === 0 ? "back" : "";
+      if (!side) continue;
+      var role = document.createElement("span");
+      role.className = "role " + side;
+      role.textContent = side;
+      sub.textContent = text.replace(/^(Front|Back)\s*·\s*/, "");
+      sub.insertBefore(role, sub.firstChild);
+      var loadout = document.createElement("div");
+      loadout.className = "loadout";
+      (side === "front" ? FRONT : BACK).forEach(function (pair) {
+        loadout.appendChild(chip(pair[0], "S " + pair[1]));
+      });
+      rows[i].appendChild(loadout);
+    }
+  }
+
+  function applySearch(query) {
+    var q = query.trim().toLowerCase();
+    var targets = document.querySelectorAll("[data-fold], tr[data-srow], .row[data-row]");
+    for (var i = 0; i < targets.length; i++) {
+      var hit = !q || targets[i].textContent.toLowerCase().indexOf(q) !== -1;
+      targets[i].classList.toggle("is-filtered", !hit);
+    }
+    if (!q) return;
+    var folds = document.querySelectorAll("[data-fold]");
+    for (var f = 0; f < folds.length; f++) {
+      var rowsInside = folds[f].querySelectorAll(".row[data-row]");
+      var anyRow = false;
+      for (var r = 0; r < rowsInside.length; r++) {
+        if (!rowsInside[r].classList.contains("is-filtered")) anyRow = true;
+      }
+      if (anyRow) {
+        folds[f].classList.remove("is-filtered");
+        folds[f].open = true;
+      }
     }
   }
 
   function paintBoard() {
     var boards = document.querySelectorAll("[data-board]");
-    if (!boards.length) return;
     for (var i = 0; i < boards.length; i++) {
       var prefix = boards[i].getAttribute("data-prefix");
       var total = Number(boards[i].getAttribute("data-total"));
@@ -201,6 +349,22 @@
       }
       boards[i].textContent = count + " / " + total + " checked";
     }
+    var counters = document.querySelectorAll("[data-count]");
+    for (var c = 0; c < counters.length; c++) {
+      var n = countPrefix(counters[c].getAttribute("data-prefix"));
+      var bar = counters[c].closest(".stat") && counters[c].closest(".stat").querySelector(".bar i");
+      var all = Number(counters[c].getAttribute("data-total"));
+      counters[c].textContent = n;
+      if (bar && all) bar.style.setProperty("--pct", Math.round((n / all) * 100) + "%");
+    }
+  }
+
+  function countPrefix(prefix) {
+    var count = 0;
+    for (var id in checks) {
+      if (Object.prototype.hasOwnProperty.call(checks, id) && checks[id] && id.indexOf(prefix) === 0) count++;
+    }
+    return count;
   }
 
   function applyBoxes() {
@@ -283,6 +447,14 @@
     for (var m = 0; m < marks.length; m++) {
       marks[m].addEventListener("click", function (event) {
         event.stopPropagation();
+      });
+    }
+    buildOverview();
+    decorateSquadRows();
+    var search = document.querySelector("[data-search]");
+    if (search) {
+      search.addEventListener("input", function () {
+        applySearch(search.value);
       });
     }
     applyBoxes();

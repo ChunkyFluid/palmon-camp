@@ -9,7 +9,7 @@
 <body>
 <header class="topbar">
   <h1>Camp</h1>
-  <p class="lead">Open a job, check each copy that already has the four traits, and the count moves. The first job still short stays marked Next.</p>
+  <p class="lead">Every camp job, the Palmon that works it, and the four traits it needs. Check each copy once it has all four. The first job still short is marked Next.</p>
   <nav class="site">
     <a href="index.html">Home</a>
     <a href="camp.html" aria-current="page">Camp</a>
@@ -20,18 +20,51 @@
   </nav>
 </header>
 <main class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="k">Copies finished</div><div class="v" data-count data-prefix="camp-" data-total="52"></div><div class="s">of 52 camp slots</div><div class="bar"><i></i></div></div>
+    <div class="stat"><div class="k">Worker sets</div><div class="v gold">14</div><div class="s">jobs with a 4-trait target</div></div>
+    <div class="stat"><div class="k">Season 1</div><div class="v blue">2</div><div class="s">Generator and Brick Kiln</div></div>
+  </div>
+
+  <div class="next-line">
+    <p><b>Next job</b> <span data-next="camp">Vulcanid</span></p>
+    <p data-short="camp"></p>
+  </div>
+
+  <section class="panel">
+    <p class="panel-title">Camp workers · 4-slot trait loadout</p>
+    <div class="table-wrap">
+      <table class="grid-table">
+        <thead><tr><th>Building</th><th>Category</th><th>Worker</th><th>Rank</th><th>Copies</th><th>4-slot trait loadout</th><th>Status</th></tr></thead>
+        <tbody data-overview="camp"></tbody>
+      </table>
+    </div>
+    <p class="hint">Tap a row to open that job below and check off its copies.</p>
+  </section>
+
+  <section class="panel">
+    <p class="panel-title">Season 1 buildings</p>
+    <div class="table-wrap">
+      <table class="grid-table">
+        <thead><tr><th>Building</th><th>Category</th><th>Worker</th><th>4-slot trait loadout</th></tr></thead>
+        <tbody>
+          <tr><td>Generator</td><td class="cat">Season 1</td><td class="who-cell">Spare Fire Palmon</td><td><div class="loadout"><span class="s">S Supersonic</span><span class="a">A Fleet-Footed</span><span class="s">S Caffeinated</span><span class="a">A Caffeinated</span></div></td></tr>
+          <tr><td>Brick Kiln</td><td class="cat">Season 1</td><td class="who-cell">Spare Earth Palmon</td><td><div class="loadout"><span class="s">S Supersonic</span><span class="a">A Fleet-Footed</span><span class="s">S Caffeinated</span><span class="a">A Caffeinated</span></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">No trait raises Generator or Brick Kiln output, so these two slots take spare Fire and Earth Palmon from the box. Keep squad fighters and the job specialists off them. Push each Brick Kiln to level 15 to open the next one.</p>
+  </section>
+
   <div class="toolbar">
+    <input class="search" type="search" placeholder="Search worker, building, trait…" data-search aria-label="Search camp jobs">
     <button type="button" data-filter-set="open" aria-pressed="true">Still open</button>
     <button type="button" data-filter-set="all" aria-pressed="false">All</button>
     <button type="button" data-export>Download checks</button>
     <label class="file-btn">Load checks<input type="file" data-import accept="application/json" hidden></label>
   </div>
-  <div class="next-line">
-    <p><b>Next job.</b> <span data-next="camp">Vulcanid</span></p>
-    <p data-short="camp"></p>
-  </div>
 
-  <details class="fold" data-fold data-lane="camp" data-need="Vulcanid">
+  <details class="fold" data-fold data-lane="camp" data-need="Vulcanid" data-group="Resource production">
     <summary>
       <span class="chev" aria-hidden="true"></span>
       <span class="title">Vulcanid<small>Furnace · 4 copies</small></span>
@@ -47,6 +80,7 @@
         <li><span class="g s">S</span> Sweet Dreams +15% sleep XP</li>
       </ul>
       <p class="note">Those four are on the Emboa. No Vulcanid has them yet. The next purple wreath is that Vulcanid with only Sweet Dreams S on the left, and the Emboa on the right.</p>
+      <p class="note">Since 18 Dec, Metal Maestro (smelting +30%) can show up on hatches and catches. A clean donor with it can take the Sweet Dreams slot.</p>
       <label class="tick"><input type="checkbox" data-check="camp-vulcanid-1"> Copy 1</label>
       <label class="tick"><input type="checkbox" data-check="camp-vulcanid-2"> Copy 2</label>
       <label class="tick"><input type="checkbox" data-check="camp-vulcanid-3"> Copy 3</label>
@@ -54,7 +88,7 @@
     </div>
   </details>
 
-  <details class="fold" data-fold data-lane="camp" data-need="Herculeaf">
+  <details class="fold" data-fold data-lane="camp" data-need="Herculeaf" data-group="Resource production">
     <summary>
       <span class="chev" aria-hidden="true"></span>
       <span class="title">Herculeaf<small>Table Saw · 4 copies</small></span>
@@ -69,7 +103,7 @@
         <li><span class="g b">B</span> Workshopper +5% wood</li>
         <li><span class="g s">S</span> Sweet Dreams +15% sleep XP</li>
       </ul>
-      <p class="note">All four have the saw four. Leave the bear that also has Favored A out.</p>
+      <p class="note">All four have the saw four. Leave the bear that also has Favored A out. Timber Tycoon (sawing +30%) can now hatch too. It is an upgrade for later, after these four are already finished.</p>
       <label class="tick"><input type="checkbox" data-check="camp-herculeaf-1"> Saw four</label>
       <label class="tick"><input type="checkbox" data-check="camp-herculeaf-2"> Saw four</label>
       <label class="tick"><input type="checkbox" data-check="camp-herculeaf-3"> Saw four</label>
@@ -77,7 +111,7 @@
     </div>
   </details>
 
-  <details class="fold" data-fold data-lane="camp" data-need="Thunderclawd">
+  <details class="fold" data-fold data-lane="camp" data-need="Thunderclawd" data-group="Resource production">
     <summary>
       <span class="chev" aria-hidden="true"></span>
       <span class="title">Thunderclawd<small>Power Plant · 4 copies</small></span>
@@ -100,7 +134,7 @@
     </div>
   </details>
 
-  <details class="fold" data-fold data-lane="camp" data-need="Voltbolt">
+  <details class="fold" data-fold data-lane="camp" data-need="Voltbolt" data-group="Camp progress">
     <summary>
       <span class="chev" aria-hidden="true"></span>
       <span class="title">Voltbolt<small>Field Lab · 4 copies</small></span>
@@ -123,7 +157,7 @@
     </div>
   </details>
 
-  <details class="fold" data-fold data-lane="camp" data-need="Maximito">
+  <details class="fold" data-fold data-lane="camp" data-need="Maximito" data-group="Camp progress">
     <summary>
       <span class="chev" aria-hidden="true"></span>
       <span class="title">Maximito<small>Building · 4 copies</small></span>
@@ -146,7 +180,7 @@
     </div>
   </details>
 
-  <details class="fold" data-fold data-lane="camp" data-need="Bruiseberry">
+  <details class="fold" data-fold data-lane="camp" data-need="Bruiseberry" data-group="Combat">
     <summary>
       <span class="chev" aria-hidden="true"></span>
       <span class="title">Bruiseberry<small>Armigo Hut · 4 copies</small></span>
@@ -169,7 +203,7 @@
     </div>
   </details>
 
-  <details class="fold" data-fold data-lane="camp" data-need="Lendanear">
+  <details class="fold" data-fold data-lane="camp" data-need="Lendanear" data-group="Combat">
     <summary>
       <span class="chev" aria-hidden="true"></span>
       <span class="title">Lendanear<small>Hospital · 4 copies</small></span>
@@ -192,7 +226,7 @@
     </div>
   </details>
 
-  <details class="fold" data-fold data-lane="camp" data-need="Axollium">
+  <details class="fold" data-fold data-lane="camp" data-need="Axollium" data-group="Equipment">
     <summary>
       <span class="chev" aria-hidden="true"></span>
       <span class="title">Axollium<small>Dreamium Siever · 4 copies</small></span>
@@ -215,7 +249,7 @@
     </div>
   </details>
 
-  <details class="fold" data-fold data-lane="camp" data-need="Wyvierno">
+  <details class="fold" data-fold data-lane="camp" data-need="Wyvierno" data-group="Equipment">
     <summary>
       <span class="chev" aria-hidden="true"></span>
       <span class="title">Wyvierno<small>Alchemy Lab · 4 copies</small></span>
@@ -239,9 +273,9 @@
   </details>
 
   <p class="group-label">Walkers</p>
-  <p class="note">Same four once the work skill is capped: Supersonic S +10% move, Fleet-Footed A +5% move, Caffeinated S energy 50% slower, Caffeinated A energy 25% slower. This set does not include Sweet Dreams.</p>
+  <p class="note">Each walker job uses the same four: Supersonic S, Fleet-Footed A, Caffeinated S, and Caffeinated A. This set does not include Sweet Dreams. Lightspeed (+15% move) can now hatch, and it stacks with Supersonic on slow miners like Terrastudo.</p>
 
-  <details class="fold" data-fold data-lane="camp" data-need="Cerverdant">
+  <details class="fold" data-fold data-lane="camp" data-need="Cerverdant" data-group="Gathering">
     <summary>
       <span class="chev" aria-hidden="true"></span>
       <span class="title">Cerverdant<small>Logging · 4 copies</small></span>
@@ -250,6 +284,12 @@
       <span class="state" data-state></span>
     </summary>
     <div class="body">
+      <ul class="traits">
+        <li><span class="g s">S</span> Supersonic +10% move</li>
+        <li><span class="g a">A</span> Fleet-Footed +5% move</li>
+        <li><span class="g s">S</span> Caffeinated energy 50% slower</li>
+        <li><span class="g a">A</span> Caffeinated energy 25% slower</li>
+      </ul>
       <label class="tick"><input type="checkbox" data-check="camp-cerverdant-1"> Copy 1</label>
       <label class="tick"><input type="checkbox" data-check="camp-cerverdant-2"> Copy 2</label>
       <label class="tick"><input type="checkbox" data-check="camp-cerverdant-3"> Copy 3</label>
@@ -257,7 +297,7 @@
     </div>
   </details>
 
-  <details class="fold" data-fold data-lane="camp" data-need="Terrastudo">
+  <details class="fold" data-fold data-lane="camp" data-need="Terrastudo" data-group="Gathering">
     <summary>
       <span class="chev" aria-hidden="true"></span>
       <span class="title">Terrastudo<small>Mine · 4 copies</small></span>
@@ -266,6 +306,12 @@
       <span class="state" data-state></span>
     </summary>
     <div class="body">
+      <ul class="traits">
+        <li><span class="g s">S</span> Supersonic +10% move</li>
+        <li><span class="g a">A</span> Fleet-Footed +5% move</li>
+        <li><span class="g s">S</span> Caffeinated energy 50% slower</li>
+        <li><span class="g a">A</span> Caffeinated energy 25% slower</li>
+      </ul>
       <label class="tick"><input type="checkbox" data-check="camp-terrastudo-1"> Copy 1</label>
       <label class="tick"><input type="checkbox" data-check="camp-terrastudo-2"> Copy 2</label>
       <label class="tick"><input type="checkbox" data-check="camp-terrastudo-3"> Copy 3</label>
@@ -273,7 +319,7 @@
     </div>
   </details>
 
-  <details class="fold" data-fold data-lane="camp" data-need="Flouffant">
+  <details class="fold" data-fold data-lane="camp" data-need="Flouffant" data-group="Food">
     <summary>
       <span class="chev" aria-hidden="true"></span>
       <span class="title">Flouffant<small>Farm · 2 copies</small></span>
@@ -282,12 +328,18 @@
       <span class="state" data-state></span>
     </summary>
     <div class="body">
+      <ul class="traits">
+        <li><span class="g s">S</span> Supersonic +10% move</li>
+        <li><span class="g a">A</span> Fleet-Footed +5% move</li>
+        <li><span class="g s">S</span> Caffeinated energy 50% slower</li>
+        <li><span class="g a">A</span> Caffeinated energy 25% slower</li>
+      </ul>
       <label class="tick"><input type="checkbox" data-check="camp-flouffant-1"> Copy 1</label>
       <label class="tick"><input type="checkbox" data-check="camp-flouffant-2"> Copy 2</label>
     </div>
   </details>
 
-  <details class="fold" data-fold data-lane="camp" data-need="Squeezel">
+  <details class="fold" data-fold data-lane="camp" data-need="Squeezel" data-group="Food">
     <summary>
       <span class="chev" aria-hidden="true"></span>
       <span class="title">Squeezel<small>Watering · 2 copies</small></span>
@@ -296,12 +348,18 @@
       <span class="state" data-state></span>
     </summary>
     <div class="body">
+      <ul class="traits">
+        <li><span class="g s">S</span> Supersonic +10% move</li>
+        <li><span class="g a">A</span> Fleet-Footed +5% move</li>
+        <li><span class="g s">S</span> Caffeinated energy 50% slower</li>
+        <li><span class="g a">A</span> Caffeinated energy 25% slower</li>
+      </ul>
       <label class="tick"><input type="checkbox" data-check="camp-squeezel-1"> Copy 1</label>
       <label class="tick"><input type="checkbox" data-check="camp-squeezel-2"> Copy 2</label>
     </div>
   </details>
 
-  <details class="fold" data-fold data-lane="camp" data-need="Rotorlotor">
+  <details class="fold" data-fold data-lane="camp" data-need="Rotorlotor" data-group="Gold">
     <summary>
       <span class="chev" aria-hidden="true"></span>
       <span class="title">Rotorlotor<small>Shop · 4 copies</small></span>
@@ -310,6 +368,12 @@
       <span class="state" data-state></span>
     </summary>
     <div class="body">
+      <ul class="traits">
+        <li><span class="g s">S</span> Supersonic +10% move</li>
+        <li><span class="g a">A</span> Fleet-Footed +5% move</li>
+        <li><span class="g s">S</span> Caffeinated energy 50% slower</li>
+        <li><span class="g a">A</span> Caffeinated energy 25% slower</li>
+      </ul>
       <p class="note">The 4 count is a placeholder until a camp count says otherwise.</p>
       <label class="tick"><input type="checkbox" data-check="camp-rotorlotor-1"> Copy 1</label>
       <label class="tick"><input type="checkbox" data-check="camp-rotorlotor-2"> Copy 2</label>
