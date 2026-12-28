@@ -309,9 +309,16 @@
       sub.insertBefore(role, sub.firstChild);
       var loadout = document.createElement("div");
       loadout.className = "loadout";
-      (side === "front" ? FRONT : BACK).forEach(function (pair) {
-        loadout.appendChild(chip(pair[0], "S " + pair[1]));
-      });
+      if (rows[i].hasAttribute("data-mythic")) {
+        var locked = document.createElement("span");
+        locked.className = "locked";
+        locked.textContent = "Traits locked";
+        loadout.appendChild(locked);
+      } else {
+        (side === "front" ? FRONT : BACK).forEach(function (pair) {
+          loadout.appendChild(chip(pair[0], "S " + pair[1]));
+        });
+      }
       rows[i].appendChild(loadout);
     }
   }

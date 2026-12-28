@@ -325,6 +325,7 @@ ul.traits li { font-size: 12.5px; padding: 6px 10px; }
 .loadout .a, ul.traits li:has(.g.a) { border-color: rgba(176, 124, 255, 0.55); background: var(--purple-soft); color: #d8bfff; }
 .loadout .b, ul.traits li:has(.g.b) { border-color: rgba(90, 162, 255, 0.55); background: var(--blue-soft); color: #b8d6ff; }
 .loadout .need { border-style: dashed; color: var(--red); border-color: rgba(255, 107, 129, 0.5); background: var(--red-soft); }
+.loadout .locked { border-style: dashed; color: var(--muted); border-color: var(--line-2); background: var(--bg-2); }
 
 .g { display: inline-block; min-width: 1.1em; font-weight: 800; font-family: var(--mono); }
 .s { color: var(--gold); }
