@@ -1,12 +1,8 @@
 (function () {
   var KEY = "palmon-ledger-v1";
   var FILTER_KEY = "palmon-ledger-filter";
-  var SEED_REV = 4;
+  var SEED_REV = 5;
   var SEED = {
-    "camp-herculeaf-1": true,
-    "camp-herculeaf-2": true,
-    "camp-herculeaf-3": true,
-    "camp-herculeaf-4": true,
     "camp-voltbolt-1": true,
     "camp-voltbolt-2": true,
     "camp-voltbolt-3": true,
@@ -55,6 +51,13 @@
       if (rev < 4) {
         stored["camp-herculeaf-4"] = true;
         stored["breed-6"] = true;
+        changed = true;
+      }
+      if (rev < 5) {
+        delete stored["camp-herculeaf-1"];
+        delete stored["camp-herculeaf-2"];
+        delete stored["camp-herculeaf-3"];
+        delete stored["camp-herculeaf-4"];
         changed = true;
       }
       if (changed) {
